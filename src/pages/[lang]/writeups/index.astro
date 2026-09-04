@@ -1,0 +1,168 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import WriteupItem from '../../../components/WriteupItem.astro';
+import { getWriteups } from '../../../lib/content';
+import { LOCALES, assertLocale, localePath, otherLocale, useTranslations } from '../../../i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = assertLocale(Astro.params.lang);
+const t = useTranslations(lang);
+
+const writeups = await getWriteups(lang);
+
+/* §2.3 / D-06 — `perspective` es un filtro, no una sección. La vista por
+ * defecto muestra todo el contenido junto: un filtro es una herramienta del
+ * lector, una sección es una declaración de identidad. */
+const perspectives = [...new Set(writeups.map((entry) => entry.data.perspective))].sort();
+const platforms = [...new Set(writeups.map((entry) => entry.data.platform))].sort();
+const techniques = [...new Set(writeups.flatMap((entry) => entry.data.attackTechniques))].sort();
+---
+
+<BaseLayout
+  lang={lang}
+  title={t('writeups.title')}
+  description={t('writeups.description')}
+  current="writeups"
+  altPath={localePath(otherLocale(lang), 'writeups')}
+>
+  <h1 class="text-[2rem]">{t('writeups.title')}</h1>
+  <p class="mt-4 max-w-[var(--measure)]">{t('writeups.description')}</p>
+
+  <form
+    id="writeup-filters"
+    class="mt-8 border-y border-hairline py-4"
+    aria-label={t('filter.title')}
+  >
+    <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:gap-5">
+      <label class="flex flex-col gap-1">
+        <span class="meta">{t('filter.perspective')}</span>
+        <select name="perspective" class="filter-select">
+          <option value="">{t('filter.all')}</option>
+          {perspectives.map((value) => <option value={value}>{t(`perspective.${value}`)}</option>)}
+        </select>
+      </label>
+
+      <label class="flex flex-col gap-1">
+        <span class="meta">{t('filter.platform')}</span>
+        <select name="platform" class="filter-select">
+          <option value="">{t('filter.all')}</option>
+          {platforms.map((value) => <option value={value}>{value}</option>)}
+        </select>
+      </label>
+
+      <label class="flex flex-col gap-1">
+        <span class="meta">{t('filter.technique')}</span>
+        <select name="technique" class="filter-select">
+          <option value="">{t('filter.all')}</option>
+          {techniques.map((value) => <option value={value}>{value}</option>)}
+        </select>
+      </label>
+
+      <button type="reset" class="meta self-start underline sm:self-auto sm:pb-2">
+        {t('filter.clear')}
+      </button>
+    </div>
+
+    {/* Los textos viajan en atributos, no interpolados en el script.
+        `define:vars` obligaría a un script inline, que `script-src 'self'`
+        bloquea (§7.3). */}
+    <p
+      id="filter-results"
+      class="meta mt-3"
+      role="status"
+      data-one={t('filter.results.one')}
+      data-other={t('filter.results.other')}
+    >
+    </p>
+  </form>
+
+  <div id="writeup-list" class="mt-8 flex flex-col gap-6">
+    {writeups.map((entry) => <WriteupItem entry={entry} lang={lang} filterable />)}
+  </div>
+
+  <p id="filter-empty" class="mt-8" hidden>{t('filter.noResults')}</p>
+</BaseLayout>
+
+<style>
+  .filter-select {
+    font-family: var(--font-family-mono);
+    font-size: 0.8125rem;
+    color: var(--fg-heading);
+    background: var(--bg);
+    border: var(--rule) solid var(--border);
+    padding: 0.4rem 0.5rem;
+    min-width: 9rem;
+  }
+</style>
+
+<script>
+  /* Filtrado en cliente. Vanilla a propósito: una isla de framework aquí
+   * costaría una dependencia y un bundle para tres `select` (§6.3). Astro
+   * emite este bloque como archivo externo, así que sobrevive a
+   * `script-src 'self'`. */
+  const form = document.querySelector<HTMLFormElement>('#writeup-filters');
+  const results = document.querySelector<HTMLElement>('#filter-results');
+  const empty = document.querySelector<HTMLElement>('#filter-empty');
+  const items = Array.from(document.querySelectorAll<HTMLElement>('.writeup-item'));
+
+  if (form && results && empty) {
+    const url = new URL(window.location.href);
+
+    const read = (name: string) =>
+      (form.elements.namedItem(name) as HTMLSelectElement | null)?.value ?? '';
+
+    const apply = () => {
+      const perspective = read('perspective');
+      const platform = read('platform');
+      const technique = read('technique');
+
+      let visible = 0;
+      for (const item of items) {
+        const itemPerspective = item.dataset.perspective ?? '';
+        const itemTechniques = (item.dataset.techniques ?? '').split(' ');
+
+        const match =
+          // `both` responde a los tres filtros de perspectiva, que es
+          // justamente la tesis del sitio (§2.1).
+          (!perspective || itemPerspective === perspective || itemPerspective === 'both') &&
+          (!platform || item.dataset.platform === platform) &&
+          (!technique || itemTechniques.includes(technique));
+
+        item.hidden = !match;
+        if (match) visible += 1;
+      }
+
+      const template = visible === 1 ? results.dataset.one : results.dataset.other;
+      results.textContent = (template ?? '').replace('{count}', String(visible));
+      empty.hidden = visible !== 0;
+
+      for (const [name, value] of [
+        ['perspective', perspective],
+        ['platform', platform],
+        ['technique', technique],
+      ] as const) {
+        if (value) url.searchParams.set(name, value);
+        else url.searchParams.delete(name);
+      }
+      window.history.replaceState(null, '', url);
+    };
+
+    // Estado inicial desde la query string: los filtros son compartibles.
+    for (const name of ['perspective', 'platform', 'technique']) {
+      const value = url.searchParams.get(name);
+      const select = form.elements.namedItem(name) as HTMLSelectElement | null;
+      if (value && select && [...select.options].some((option) => option.value === value)) {
+        select.value = value;
+      }
+    }
+
+    form.addEventListener('change', apply);
+    form.addEventListener('submit', (event) => event.preventDefault());
+    // `reset` dispara antes de que los valores cambien.
+    form.addEventListener('reset', () => window.setTimeout(apply, 0));
+    apply();
+  }
+</script>

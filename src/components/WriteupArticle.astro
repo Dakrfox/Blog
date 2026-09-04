@@ -1,0 +1,57 @@
+---
+import { render } from 'astro:content';
+import { localePath, useTranslations, type Locale } from '../i18n';
+import type { Writeup } from '../lib/content';
+
+interface Props {
+  entry: Writeup;
+  lang: Locale;
+}
+
+const { entry, lang } = Astro.props;
+const t = useTranslations(lang);
+const { Content } = await render(entry);
+
+const meta = [
+  entry.data.date.toISOString().slice(0, 10),
+  entry.data.platform,
+  t(`difficulty.${entry.data.difficulty}`),
+  t(`perspective.${entry.data.perspective}`),
+];
+---
+
+<article>
+  <header class="max-w-[var(--measure)]">
+    <h1 class="text-[1.875rem] sm:text-[2.25rem]">{entry.data.title}</h1>
+    <p class="meta mt-3">{meta.join(' · ')}</p>
+    <p class="mt-4 text-body">{entry.data.summary}</p>
+  </header>
+
+  <div class="prose mt-8 max-w-[var(--measure)]">
+    <Content />
+  </div>
+
+  <footer class="mt-12 max-w-[var(--measure)] border-t border-hairline pt-5">
+    <dl class="meta flex flex-col gap-2">
+      <div class="flex flex-wrap gap-x-2">
+        <dt class="text-muted">{t('entry.techniques')}:</dt>
+        {/* Fase 6: estos IDs enlazarán a /[lang]/techniques/[id]. El modelo
+            híbrido de §13.3 garantiza que la página exista para toda técnica
+            referenciada, así que no habrá enlaces rotos. */}
+        <dd>{entry.data.attackTechniques.join(', ')}</dd>
+      </div>
+      {
+        entry.data.tools.length > 0 && (
+          <div class="flex flex-wrap gap-x-2">
+            <dt class="text-muted">{t('entry.tools')}:</dt>
+            <dd>{entry.data.tools.join(', ')}</dd>
+          </div>
+        )
+      }
+    </dl>
+
+    <p class="mt-6">
+      <a href={localePath(lang, 'writeups')}>{t('entry.backToIndex')}</a>
+    </p>
+  </footer>
+</article>

@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import WriteupArticle from '../../../components/WriteupArticle.astro';
+import { getWriteups, splitId, translationKeyOf, type Writeup } from '../../../lib/content';
+import {
+  LOCALES,
+  assertLocale,
+  localePath,
+  otherLocale,
+  useTranslations,
+  type Locale,
+} from '../../../i18n';
+
+/**
+ * §4.3 — traducción parcial con fallback explícito.
+ *
+ * Se genera una ruta por idioma para cada par de traducción, incluso cuando
+ * la entrada no existe en ese idioma. La que falta rinde un aviso en vez de
+ * un 404: el switch de idioma nunca lleva a una página rota. Los avisos van
+ * con `noindex` para no meter contenido delgado en el índice de búsqueda.
+ */
+export async function getStaticPaths() {
+  const all = await getWriteups();
+
+  const byKey = new Map<string, Map<Locale, Writeup>>();
+  for (const entry of all) {
+    const key = translationKeyOf(entry);
+    const { lang } = splitId(entry.id);
+    if (!byKey.has(key)) byKey.set(key, new Map());
+    byKey.get(key)!.set(lang, entry);
+  }
+
+  return [...byKey.values()].flatMap((byLang) => {
+    const anyEntry = [...byLang.values()][0]!;
+    const slug = splitId(anyEntry.id).slug;
+    return LOCALES.map((lang) => ({
+      params: { lang, slug },
+      props: { entry: byLang.get(lang) ?? null, hasTranslation: byLang.size > 1 },
+    }));
+  });
+}
+
+type Props = { entry: Writeup | null; hasTranslation: boolean };
+
+const lang = assertLocale(Astro.params.lang);
+const { entry, hasTranslation } = Astro.props as Props;
+const t = useTranslations(lang);
+const slug = Astro.params.slug!;
+
+// La ruta hermana existe siempre: cuando no hay traducción rinde el aviso.
+// El switch va ahí; `hreflang` solo se anuncia si es traducción de verdad.
+const siblingPath = localePath(otherLocale(lang), 'writeups', slug);
+const altPath = hasTranslation ? siblingPath : null;
+---
+
+<BaseLayout
+  lang={lang}
+  title={entry ? entry.data.title : t('lang.unavailable')}
+  description={entry ? entry.data.summary : t('lang.unavailable')}
+  current="writeups"
+  altPath={altPath}
+  switchPath={siblingPath}
+  noindex={!entry}
+>
+  {
+    entry ? (
+      <WriteupArticle entry={entry} lang={lang} />
+    ) : (
+      <div class="max-w-[var(--measure)]">
+        <h1 class="text-[1.75rem]">{t('lang.unavailable')}</h1>
+        <p class="mt-5">
+          <a href={localePath(lang, 'writeups')}>{t('lang.goToIndex')}</a>
+        </p>
+      </div>
+    )
+  }
+</BaseLayout>

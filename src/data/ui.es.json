@@ -1,0 +1,73 @@
+{
+  "nav.menu": "Menú",
+  "nav.home": "Inicio",
+  "nav.about": "Trayectoria",
+  "nav.writeups": "Write-ups",
+  "nav.projects": "Proyectos",
+  "nav.blog": "Blog",
+  "nav.coverage": "Cobertura",
+
+  "home.tagline": "Estudio cómo funcionan los ataques para poder detectarlos.",
+  "home.deck": "Analista de seguridad en Barranquilla. Write-ups, laboratorio propio y notas de campo.",
+  "home.latestWriteups": "Últimos write-ups",
+  "home.seeAllWriteups.one": "Ver el write-up",
+  "home.seeAllWriteups.other": "Ver los {count} write-ups",
+  "home.empty": "Todavía no hay entradas publicadas.",
+
+  "writeups.title": "Write-ups",
+  "writeups.description": "Análisis técnicos de ejercicios y laboratorios. Cada entrada ofensiva cierra en detección.",
+
+  "about.title": "Trayectoria",
+  "about.description": "Formación, certificaciones, experiencia y roadmap de especialización.",
+  "about.profile": "Perfil",
+  "about.education": "Educación",
+  "about.certifications": "Certificaciones",
+  "about.experience": "Experiencia",
+  "about.skills": "Skills",
+  "about.roadmap": "Roadmap",
+  "about.downloadCv": "Descargar CV en PDF",
+  "about.contact": "Contacto",
+  "about.present": "Actualidad",
+
+  "cert.obtenida": "obtenida",
+  "cert.en-curso": "en curso",
+  "cert.planeada": "planeada",
+
+  "roadmap.hecho": "hecho",
+  "roadmap.en-curso": "en curso",
+  "roadmap.pendiente": "pendiente",
+
+  "filter.title": "Filtros",
+  "filter.perspective": "Perspectiva",
+  "filter.platform": "Plataforma",
+  "filter.technique": "Técnica",
+  "filter.all": "Todo",
+  "filter.clear": "Limpiar",
+  "filter.results.one": "1 entrada",
+  "filter.results.other": "{count} entradas",
+  "filter.noResults": "Ningún write-up coincide con estos filtros.",
+
+  "perspective.offensive": "ofensivo",
+  "perspective.defensive": "defensivo",
+  "perspective.both": "ambos",
+
+  "difficulty.easy": "fácil",
+  "difficulty.medium": "medio",
+  "difficulty.hard": "difícil",
+
+  "lang.switchTo": "Español",
+  "lang.unavailable": "Esta entrada solo está disponible en inglés.",
+  "lang.goToIndex": "Ver el índice en español",
+
+  "entry.techniques": "Técnicas ATT&CK",
+  "entry.tools": "Herramientas",
+  "entry.draft": "Borrador",
+  "entry.backToIndex": "Volver al índice",
+
+  "footer.rights": "Contenido propio. Datos de ejemplo sintéticos.",
+  "footer.contact": "Contacto",
+
+  "404.title": "Página no encontrada",
+  "404.body": "La dirección no corresponde a ninguna entrada.",
+  "404.home": "Ir al inicio"
+}

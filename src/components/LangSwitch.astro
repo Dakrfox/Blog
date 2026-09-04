@@ -1,0 +1,20 @@
+---
+import { otherLocale, useTranslations, localePath, type Locale } from '../i18n';
+
+interface Props {
+  lang: Locale;
+  /** Ruta equivalente en el otro idioma. `null` cuando el par de traducción
+   *  no existe: el switch cae al índice del otro idioma en vez de romperse
+   *  (§4.3). */
+  altPath?: string | null;
+}
+
+const { lang, altPath = null } = Astro.props;
+const target = otherLocale(lang);
+const t = useTranslations(target);
+const href = altPath ?? localePath(target);
+---
+
+<a class="nav-link" href={href} hreflang={target} lang={target} rel="alternate">
+  {t('lang.switchTo')}
+</a>

@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { cv, pick, formatRange } from '../../data/cv';
+import { CONTACT_EMAIL, CV_PDF_AVAILABLE } from '../../config';
+import { LOCALES, assertLocale, localePath, otherLocale, useTranslations } from '../../i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = assertLocale(Astro.params.lang);
+const t = useTranslations(lang);
+
+/* §3.4 / D-04 — todo lo que hay debajo sale de `src/data/cv.yaml`. Esta
+ * página no tiene contenido propio: si algo está mal, se corrige el YAML.
+ *
+ * §7.6 / D-12 — la trayectoria es pública y completa (experiencia,
+ * certificaciones, skills, roadmap) pero sin PII: ni teléfono, ni dirección,
+ * ni fecha de nacimiento, ni fotografía. El PDF completo con datos de
+ * contacto se envía a mano bajo solicitud. */
+const present = t('about.present');
+---
+
+<BaseLayout
+  lang={lang}
+  title={t('about.title')}
+  description={t('about.description')}
+  current="about"
+  altPath={localePath(otherLocale(lang), 'about')}
+>
+  <header class="max-w-[var(--measure)]">
+    <h1 class="text-[2rem]">{t('about.title')}</h1>
+    <p class="meta mt-3">{pick(cv.ubicacion, lang)}</p>
+    <p class="prose mt-5">{pick(cv.perfil, lang)}</p>
+
+    <p class="meta mt-5 flex flex-wrap gap-x-4">
+      <a href={`mailto:${CONTACT_EMAIL}`}>{t('about.contact')}</a>
+      {CV_PDF_AVAILABLE && <a href="/cv.pdf">{t('about.downloadCv')}</a>}
+    </p>
+  </header>
+
+  {
+    cv.experiencia.length > 0 && (
+      <section class="mt-12 max-w-[var(--measure)] border-t border-hairline pt-6">
+        <h2 class="text-[1.375rem]">{t('about.experience')}</h2>
+        <ol class="mt-5 flex flex-col gap-7">
+          {cv.experiencia.map((item) => (
+            <li>
+              <h3 class="text-[1.0625rem]">{pick(item.rol, lang)}</h3>
+              <p class="meta mt-1">
+                {item.empresa} · {formatRange(item.inicio, item.fin, present)}
+              </p>
+              {item.logros.length > 0 && (
+                <ul class="prose mt-3 list-disc pl-5 text-[1rem]">
+                  {item.logros.map((logro) => (
+                    <li>{pick(logro, lang)}</li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
+
+  {
+    cv.certificaciones.length > 0 && (
+      <section class="mt-12 max-w-[var(--measure)] border-t border-hairline pt-6">
+        <h2 class="text-[1.375rem]">{t('about.certifications')}</h2>
+        <ul class="mt-5 flex flex-col gap-4">
+          {cv.certificaciones.map((item) => (
+            <li>
+              <p class="font-serif text-[1.0625rem] text-heading">
+                {item.url ? <a href={item.url}>{item.nombre}</a> : item.nombre}
+              </p>
+              <p class="meta mt-1">
+                {item.emisor} · {item.fecha} · {t(`cert.${item.estado}`)}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    cv.educacion.length > 0 && (
+      <section class="mt-12 max-w-[var(--measure)] border-t border-hairline pt-6">
+        <h2 class="text-[1.375rem]">{t('about.education')}</h2>
+        <ul class="mt-5 flex flex-col gap-5">
+          {cv.educacion.map((item) => (
+            <li>
+              <h3 class="text-[1.0625rem]">{pick(item.titulo, lang)}</h3>
+              <p class="meta mt-1">
+                {item.institucion} · {formatRange(item.inicio, item.fin, present)}
+              </p>
+              {item.nota && <p class="prose mt-2 text-[1rem]">{pick(item.nota, lang)}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    cv.skills.length > 0 && (
+      <section class="mt-12 max-w-[var(--measure)] border-t border-hairline pt-6">
+        <h2 class="text-[1.375rem]">{t('about.skills')}</h2>
+        <dl class="mt-5 flex flex-col gap-4">
+          {cv.skills.map((group) => (
+            <div>
+              <dt class="font-sans text-[0.9375rem] text-heading">
+                {pick(group.categoria, lang)}
+              </dt>
+              <dd class="meta mt-1">{group.items.join(' · ')}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )
+  }
+
+  {
+    cv.roadmap.length > 0 && (
+      <section class="mt-12 max-w-[var(--measure)] border-t border-hairline pt-6">
+        <h2 class="text-[1.375rem]">{t('about.roadmap')}</h2>
+        <ul class="mt-5 flex flex-col gap-4">
+          {cv.roadmap.map((item) => (
+            <li>
+              <p class="font-serif text-[1.0625rem] text-heading">{pick(item.hito, lang)}</p>
+              <p class="meta mt-1">
+                {t(`roadmap.${item.estado}`)}
+                {item.objetivo ? ` · ${item.objetivo}` : ''}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</BaseLayout>

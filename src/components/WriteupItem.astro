@@ -1,0 +1,40 @@
+---
+import { splitId, type Writeup } from '../lib/content';
+import { localePath, useTranslations, type Locale } from '../i18n';
+
+interface Props {
+  entry: Writeup;
+  lang: Locale;
+  /** Los índices filtrables necesitan los metadatos en el DOM. El home no. */
+  filterable?: boolean;
+}
+
+const { entry, lang, filterable = false } = Astro.props;
+const t = useTranslations(lang);
+const { slug } = splitId(entry.id);
+
+/* §8.4 — plataforma, técnica y perspectiva van en monoespaciada: son datos,
+ * no prosa, y la fuente lo comunica sin necesidad de etiquetas. */
+const meta = [
+  entry.data.platform,
+  ...entry.data.attackTechniques,
+  t(`perspective.${entry.data.perspective}`),
+];
+---
+
+<article
+  class="writeup-item"
+  data-perspective={filterable ? entry.data.perspective : undefined}
+  data-platform={filterable ? entry.data.platform : undefined}
+  data-techniques={filterable ? entry.data.attackTechniques.join(' ') : undefined}
+>
+  <h3 class="text-[1.1875rem] leading-snug">
+    <a class="entry-link" href={localePath(lang, 'writeups', slug)}>{entry.data.title}</a>
+    {
+      entry.data.status === 'draft' && (
+        <span class="meta ml-2 align-middle uppercase">[{t('entry.draft')}]</span>
+      )
+    }
+  </h3>
+  <p class="meta mt-1">{meta.join(' · ')}</p>
+</article>

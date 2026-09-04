@@ -1,0 +1,286 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* Expone los tokens de rol como utilidades de Tailwind.
+ * `inline` es obligatorio: hace que Tailwind emita `var(--accent)` en vez de
+ * congelar el hex, que es lo que permite que el modo oscuro funcione. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-heading: var(--fg-heading);
+  --color-body: var(--fg-body);
+  --color-muted: var(--fg-muted);
+  --color-hairline: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-visited: var(--accent-visited);
+  --color-accent-contrast: var(--accent-contrast);
+
+  --font-serif: var(--font-family-serif);
+  --font-sans: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
+}
+
+/* --- Fuentes (§7.3: cero recursos de terceros, todo self-hosted) --------
+ * WOFF2, subconjunto latín, dos pesos por familia. Sin cursivas. */
+@font-face {
+  font-family: 'Spectral';
+  src: url('/fonts/spectral-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Spectral';
+  src: url('/fonts/spectral-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('/fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('/fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg-body);
+    font-family: var(--font-family-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-family-serif);
+    color: var(--fg-heading);
+    font-weight: 400;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  /* Enlace de prosa: óxido, subrayado siempre (§8.3).
+   * El hover NO cambia el color; engrosa el subrayado (D-15). */
+  a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    transition: text-decoration-thickness 90ms linear;
+  }
+
+  a:hover {
+    color: var(--accent-hover);
+    text-decoration-thickness: 2px;
+  }
+
+  /* Anillo de foco visible: no negociable (§8.2). */
+  :where(a, button, summary, input, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  hr {
+    border: 0;
+    border-top: var(--rule) solid var(--border);
+    margin: 0;
+  }
+
+  /* §8.6: los bloques de código y logs hacen scroll dentro de su contenedor,
+   * nunca desbordan el layout. */
+  pre {
+    font-family: var(--font-family-mono);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    overflow-x: auto;
+    max-width: 100%;
+    padding: 0.875rem 1rem;
+    border: var(--rule) solid var(--border);
+    background: var(--bg-subtle);
+  }
+
+  code {
+    font-family: var(--font-family-mono);
+    font-size: 0.875em;
+  }
+
+  :not(pre) > code {
+    background: var(--bg-subtle);
+    border: var(--rule) solid var(--border);
+    padding: 0.05em 0.3em;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+    border-collapse: collapse;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer components {
+  /* Título de entrada en un índice.
+   * Difiere del enlace de prosa a propósito: en un listado el título es el
+   * ancla de la fila, no un enlace dentro de una frase. Va en color de
+   * titular y sin subrayado, y es el único sitio donde vive :visited
+   * (§8.3 / D-16). */
+  .entry-link {
+    font-family: var(--font-family-serif);
+    color: var(--fg-heading);
+    text-decoration: none;
+  }
+
+  .entry-link:visited {
+    color: var(--accent-visited);
+  }
+
+  .entry-link:hover {
+    color: var(--fg-heading);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+
+  .entry-link:visited:hover {
+    color: var(--accent-visited);
+  }
+
+  /* Metadatos: son datos, no prosa. La monoespaciada lo comunica sin
+   * necesidad de etiquetas (§8.4). */
+  .meta {
+    font-family: var(--font-family-mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--fg-muted);
+    letter-spacing: -0.01em;
+  }
+
+  /* Ancla visual única del sitio (§8.5 / D-17, D-20). */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-family: var(--font-family-sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1;
+    padding: 0.55rem 0.9rem;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+
+  .pill:hover,
+  .pill:visited {
+    color: var(--accent-contrast);
+    text-decoration: none;
+  }
+
+  /* Ítems de navegación: neutros e iguales entre sí. El indicador de sección
+   * activa usa regla neutra oscura, no óxido, para no tener dos señales
+   * naranjas compitiendo (§8.2 / D-17). */
+  .nav-link {
+    font-family: var(--font-family-sans);
+    font-size: 0.9375rem;
+    color: var(--fg-body);
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
+  }
+
+  .nav-link:hover,
+  .nav-link:visited {
+    color: var(--fg-body);
+    text-decoration: none;
+  }
+
+  .nav-link[aria-current='page'] {
+    color: var(--fg-heading);
+    border-bottom-color: var(--fg-heading);
+  }
+
+  /* Cuerpo de artículo: Spectral sostiene texto largo (§8.4). */
+  .prose {
+    font-family: var(--font-family-serif);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--fg-body);
+  }
+
+  .prose > * + * {
+    margin-top: 1.1em;
+  }
+
+  .prose h2 {
+    font-size: 1.375rem;
+    margin-top: 2em;
+  }
+
+  .prose h3 {
+    font-size: 1.125rem;
+    margin-top: 1.6em;
+  }
+
+  .prose ul,
+  .prose ol {
+    padding-left: 1.25rem;
+  }
+
+  .prose li + li {
+    margin-top: 0.35em;
+  }
+
+  .prose ul {
+    list-style: disc;
+  }
+
+  .prose ol {
+    list-style: decimal;
+  }
+
+  .prose blockquote {
+    border-left: 2px solid var(--border);
+    padding-left: 1rem;
+    color: var(--fg-muted);
+  }
+}

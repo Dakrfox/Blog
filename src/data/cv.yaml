@@ -1,0 +1,80 @@
+# cv.yaml — fuente única de verdad (§3.4 / D-04)
+#
+# Este archivo alimenta la página de trayectoria y, cuando exista el script,
+# el PDF descargable. Editar el PDF a mano es inútil: la siguiente build lo
+# sobrescribe (§13.6).
+#
+# Los campos de texto libre llevan variante por idioma (en/es) para no
+# duplicar el archivo completo. Los nombres propios (instituciones, empresas,
+# certificaciones, tecnologías) NO se traducen.
+#
+# ---------------------------------------------------------------------------
+# ANTES DE LLENAR ESTE ARCHIVO, LEER:
+#
+# §7.4 riesgo #4 — el historial de git es permanente. Lo que se commitea una
+# vez sigue recuperable aunque después se borre del archivo. No hay «lo quito
+# en el siguiente commit».
+#
+# §7.6 / D-12 — PROHIBIDO aquí: teléfono, dirección física, fecha de
+# nacimiento, fotografía, correo personal. El PDF completo con datos de
+# contacto se envía a mano bajo solicitud, nunca desde el repositorio.
+#
+# §9 — OPSEC del empleador: cero dominios, IPs, tickets o casos de clientes,
+# ni siquiera parcialmente anonimizados. Los logros describen capacidad y
+# resultado, nunca el caso concreto.
+#
+# Estado: esqueleto. Todas las entradas están marcadas TODO a la espera del
+# CV real (pendiente §14).
+# ---------------------------------------------------------------------------
+
+perfil:
+  en: 'TODO: professional summary, 3-4 lines.'
+  es: 'TODO: resumen profesional, 3-4 líneas.'
+
+ubicacion:
+  en: 'TODO: city, country'
+  es: 'TODO: ciudad, país'
+
+educacion: []
+# - titulo:
+#     en: Degree name
+#     es: Nombre del título
+#   institucion: Institución
+#   inicio: 2019
+#   fin: 2023
+#   nota:
+#     en: Optional one-line note
+#     es: Nota opcional de una línea
+
+certificaciones: []
+# estado: obtenida | en-curso | planeada
+# - nombre: CompTIA Security+ (SY0-701)
+#   emisor: CompTIA
+#   fecha: 2026-03
+#   estado: obtenida
+#   url: null
+
+experiencia: []
+# - rol:
+#     en: Role
+#     es: Rol
+#   empresa: Empresa
+#   inicio: 2024-02
+#   fin: null          # null significa «actualidad»
+#   logros:
+#     - en: Impact, without naming customers, domains, or tickets.
+#       es: Impacto, sin nombrar clientes, dominios ni tickets.
+
+skills: []
+# - categoria:
+#     en: Detection and monitoring
+#     es: Detección y monitoreo
+#   items: [Wazuh, Suricata, Sysmon]
+
+roadmap: []
+# estado: hecho | en-curso | pendiente
+# - hito:
+#     en: Milestone
+#     es: Hito
+#   estado: en-curso
+#   objetivo: 2026-Q4

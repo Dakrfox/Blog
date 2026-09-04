@@ -1,0 +1,102 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { SITE_NAME } from '../config';
+import { DEFAULT_LOCALE, type Locale, type Section } from '../i18n';
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  current?: Section | 'home' | null;
+  /** Ruta equivalente en el otro idioma, o `null` si no existe el par.
+   *  Solo alimenta `hreflang`: anunciar como alternativa una página que en
+   *  realidad no es traducción degrada el SEO. */
+  altPath?: string | null;
+  /** Destino del switch de idioma. Por defecto `altPath`, pero puede apuntar
+   *  a una página de aviso de traducción ausente, que sí existe y es mejor
+   *  destino que el home (§4.3). */
+  switchPath?: string | null;
+  /** Para páginas de aviso de traducción ausente: contenido delgado que no
+   *  debe entrar al índice de búsqueda. */
+  noindex?: boolean;
+}
+
+const {
+  lang,
+  title,
+  description,
+  current = null,
+  altPath = null,
+  switchPath = null,
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const alternate = altPath ? new URL(altPath, Astro.site).href : null;
+const otherLang = lang === 'es' ? 'en' : 'es';
+const defaultHref = lang === DEFAULT_LOCALE ? canonical : alternate;
+
+const pageTitle = current === 'home' ? SITE_NAME : `${title} · ${SITE_NAME}`;
+---
+
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="canonical" href={canonical} />
+
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    {alternate && <link rel="alternate" hreflang={otherLang} href={alternate} />}
+    {defaultHref && <link rel="alternate" hreflang="x-default" href={defaultHref} />}
+
+    {/* §7.3 — cero recursos de terceros. Las fuentes son locales; se
+        precargan las dos que pintan el primer viewport. `crossorigin` es
+        obligatorio en preload de fuentes o el navegador descarga dos veces. */}
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/spectral-latin-400-normal.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/ibm-plex-sans-latin-400-normal.woff2"
+      crossorigin
+    />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0e0d" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_CO' : 'en_US'} />
+  </head>
+
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#content"
+      class="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:m-3 focus:bg-bg focus:px-3 focus:py-2"
+    >
+      {lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}
+    </a>
+
+    <SiteHeader lang={lang} current={current} altPath={switchPath ?? altPath} />
+
+    <main id="content" class="mx-auto w-full max-w-[var(--measure-wide)] flex-1 px-5 py-10">
+      <slot />
+    </main>
+
+    <SiteFooter lang={lang} />
+  </body>
+</html>

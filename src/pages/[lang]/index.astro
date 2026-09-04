@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WriteupItem from '../../components/WriteupItem.astro';
+import { getWriteups } from '../../lib/content';
+import { HOME_WRITEUP_COUNT } from '../../config';
+import {
+  LOCALES,
+  assertLocale,
+  localePath,
+  otherLocale,
+  usePlural,
+  useTranslations,
+} from '../../i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = assertLocale(Astro.params.lang);
+const t = useTranslations(lang);
+const tn = usePlural(lang);
+
+const writeups = await getWriteups(lang);
+const latest = writeups.slice(0, HOME_WRITEUP_COUNT);
+---
+
+<BaseLayout
+  lang={lang}
+  title={t('home.tagline')}
+  description={t('home.deck')}
+  current="home"
+  altPath={localePath(otherLocale(lang))}
+>
+  {/* §2.3 — la declaración del home comunica la postura, es verificable
+      contra el contenido de abajo, y no genera fricción con un reclutador
+      de SOC. */}
+  <h1 class="max-w-[var(--measure)] text-[2.125rem] sm:text-[2.75rem]">
+    {t('home.tagline')}
+  </h1>
+
+  <p class="mt-5 max-w-[var(--measure)] text-body">{t('home.deck')}</p>
+
+  {
+    latest.length > 0 && (
+      <section class="mt-10 border-t border-hairline pt-6">
+        <h2 class="font-sans text-[0.8125rem] font-normal text-muted">
+          {t('home.latestWriteups')}
+        </h2>
+
+        <div class="mt-4 flex flex-col gap-5">
+          {latest.map((entry) => (
+            <WriteupItem entry={entry} lang={lang} />
+          ))}
+        </div>
+
+        <p class="mt-7">
+          <a href={localePath(lang, 'writeups')}>
+            {tn('home.seeAllWriteups', writeups.length)}
+          </a>
+        </p>
+      </section>
+    )
+  }
+</BaseLayout>

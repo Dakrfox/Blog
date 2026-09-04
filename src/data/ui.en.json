@@ -1,0 +1,73 @@
+{
+  "nav.menu": "Menu",
+  "nav.home": "Home",
+  "nav.about": "Background",
+  "nav.writeups": "Write-ups",
+  "nav.projects": "Projects",
+  "nav.blog": "Blog",
+  "nav.coverage": "Coverage",
+
+  "home.tagline": "I study how attacks work so I can detect them.",
+  "home.deck": "Security analyst based in Barranquilla. Write-ups, home lab, and field notes.",
+  "home.latestWriteups": "Latest write-ups",
+  "home.seeAllWriteups.one": "See the write-up",
+  "home.seeAllWriteups.other": "See all {count} write-ups",
+  "home.empty": "Nothing published yet.",
+
+  "writeups.title": "Write-ups",
+  "writeups.description": "Technical analysis of exercises and labs. Every offensive entry closes on detection.",
+
+  "about.title": "Background",
+  "about.description": "Education, certifications, experience, and specialization roadmap.",
+  "about.profile": "Profile",
+  "about.education": "Education",
+  "about.certifications": "Certifications",
+  "about.experience": "Experience",
+  "about.skills": "Skills",
+  "about.roadmap": "Roadmap",
+  "about.downloadCv": "Download CV as PDF",
+  "about.contact": "Contact",
+  "about.present": "Present",
+
+  "cert.obtenida": "earned",
+  "cert.en-curso": "in progress",
+  "cert.planeada": "planned",
+
+  "roadmap.hecho": "done",
+  "roadmap.en-curso": "in progress",
+  "roadmap.pendiente": "pending",
+
+  "filter.title": "Filters",
+  "filter.perspective": "Perspective",
+  "filter.platform": "Platform",
+  "filter.technique": "Technique",
+  "filter.all": "All",
+  "filter.clear": "Clear",
+  "filter.results.one": "1 entry",
+  "filter.results.other": "{count} entries",
+  "filter.noResults": "No write-up matches these filters.",
+
+  "perspective.offensive": "offensive",
+  "perspective.defensive": "defensive",
+  "perspective.both": "both",
+
+  "difficulty.easy": "easy",
+  "difficulty.medium": "medium",
+  "difficulty.hard": "hard",
+
+  "lang.switchTo": "English",
+  "lang.unavailable": "This entry is only available in Spanish.",
+  "lang.goToIndex": "See the English index",
+
+  "entry.techniques": "ATT&CK techniques",
+  "entry.tools": "Tools",
+  "entry.draft": "Draft",
+  "entry.backToIndex": "Back to index",
+
+  "footer.rights": "Original content. Sample data is synthetic.",
+  "footer.contact": "Contact",
+
+  "404.title": "Page not found",
+  "404.body": "That address does not match any entry.",
+  "404.home": "Go home"
+}

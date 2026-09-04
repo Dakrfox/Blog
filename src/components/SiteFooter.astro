@@ -1,0 +1,35 @@
+---
+import { CONTACT_EMAIL, PROFILES } from '../config';
+import { useTranslations, type Locale } from '../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+{/* §7.6 / D-11 — sin formulario de contacto. Un formulario implica endpoint,
+    endpoint implica backend, spam y un tercero procesando datos. Un `mailto`
+    al alias más los perfiles cubren el caso de uso con cero superficie. */}
+<footer class="mt-16 border-t border-hairline">
+  <div
+    class="mx-auto flex max-w-[var(--measure-wide)] flex-col gap-2 px-5 py-8 sm:flex-row sm:items-baseline sm:justify-between"
+  >
+    <p class="meta">© {year} · {t('footer.rights')}</p>
+    <ul class="meta flex flex-wrap gap-x-4 gap-y-1">
+      <li><a href={`mailto:${CONTACT_EMAIL}`}>{t('footer.contact')}</a></li>
+      {
+        PROFILES.map((profile) => (
+          <li>
+            <a href={profile.url} rel="me noopener">
+              {profile.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</footer>

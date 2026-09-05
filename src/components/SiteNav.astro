@@ -24,7 +24,7 @@ const distinct = (entries: { id: string; data: { translationKey?: string } }[]) 
 
 const items = [
   { key: 'writeups', label: t('nav.writeups'), implemented: true, count: distinct(writeups), threshold: NAV_THRESHOLDS.writeups },
-  { key: 'projects', label: t('nav.projects'), implemented: false, count: distinct(projects), threshold: NAV_THRESHOLDS.projects },
+  { key: 'projects', label: t('nav.projects'), implemented: true, count: distinct(projects), threshold: NAV_THRESHOLDS.projects },
   { key: 'blog', label: t('nav.blog'), implemented: false, count: distinct(posts), threshold: NAV_THRESHOLDS.blog },
   { key: 'coverage', label: t('nav.coverage'), implemented: false, count: techniques.length, threshold: NAV_THRESHOLDS.coverage },
 ] as const;

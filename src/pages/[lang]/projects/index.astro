@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import MaintenanceBanner from '../../../components/MaintenanceBanner.astro';
+import ProjectItem from '../../../components/ProjectItem.astro';
+import { getProjects } from '../../../lib/content';
+import { LOCALES, assertLocale, localePath, otherLocale, useTranslations } from '../../../i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = assertLocale(Astro.params.lang);
+const t = useTranslations(lang);
+
+const projects = await getProjects(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={t('projects.title')}
+  description={t('projects.description')}
+  current="projects"
+  altPath={localePath(otherLocale(lang), 'projects')}
+>
+  <h1 class="text-[2rem]">{t('projects.title')}</h1>
+  <p class="mt-4 max-w-[var(--measure)]">{t('projects.description')}</p>
+
+  <MaintenanceBanner lang={lang} id="projects" messageKey="banner.projectsMaintenance" />
+
+  <div class="mt-8 flex flex-col gap-6">
+    {projects.map((entry) => <ProjectItem entry={entry} lang={lang} />)}
+  </div>
+</BaseLayout>

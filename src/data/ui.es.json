@@ -18,7 +18,18 @@
   "writeups.description": "Análisis técnicos de ejercicios y laboratorios. Cada entrada ofensiva cierra en detección.",
 
   "banner.writeupsMaintenance": "Los write-ups están en mantenimiento. Lo que ves abajo es contenido de muestra, todavía no es una publicación real.",
+  "banner.projectsMaintenance": "Los proyectos están en construcción activa. Lo que ves abajo es trabajo en progreso, no una entrada terminada.",
   "banner.dismiss": "Cerrar",
+
+  "projects.title": "Proyectos",
+  "projects.description": "Laboratorio propio y experimentos de hardware, actualizados a medida que avanzan en vez de publicarse una vez y quedar abandonados.",
+
+  "project.stack": "Stack",
+  "project.lastUpdated": "Última actualización",
+  "project.relatedWriteups": "Write-ups relacionados",
+  "project.status.activo": "activo",
+  "project.status.pausado": "pausado",
+  "project.status.archivado": "archivado",
 
   "about.title": "Trayectoria",
   "about.description": "Formación, certificaciones, experiencia y roadmap de especialización.",

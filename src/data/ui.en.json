@@ -18,7 +18,18 @@
   "writeups.description": "Technical analysis of exercises and labs. Every offensive entry closes on detection.",
 
   "banner.writeupsMaintenance": "Write-ups are under maintenance. What you see below is placeholder sample content, not a real publication yet.",
+  "banner.projectsMaintenance": "Projects are under active construction. What you see below is a work in progress, not a finished write-up.",
   "banner.dismiss": "Dismiss",
+
+  "projects.title": "Projects",
+  "projects.description": "Home lab and hardware experiments, kept up to date as they evolve rather than published once and left behind.",
+
+  "project.stack": "Stack",
+  "project.lastUpdated": "Last updated",
+  "project.relatedWriteups": "Related write-ups",
+  "project.status.activo": "active",
+  "project.status.pausado": "paused",
+  "project.status.archivado": "archived",
 
   "about.title": "Background",
   "about.description": "Education, certifications, experience, and specialization roadmap.",

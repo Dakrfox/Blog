@@ -1,0 +1,76 @@
+---
+import { render } from 'astro:content';
+import { localePath, useTranslations, type Locale } from '../i18n';
+import { getWriteups, splitId, type Project } from '../lib/content';
+
+interface Props {
+  entry: Project;
+  lang: Locale;
+}
+
+const { entry, lang } = Astro.props;
+const t = useTranslations(lang);
+const { Content } = await render(entry);
+
+const meta = [
+  t(`project.status.${entry.data.status}`),
+  `${t('project.lastUpdated')}: ${entry.data.lastUpdated.toISOString().slice(0, 10)}`,
+];
+
+const relatedWriteups =
+  entry.data.relatedWriteups.length > 0
+    ? (await getWriteups(lang)).filter((writeup) =>
+        entry.data.relatedWriteups.includes(splitId(writeup.id).slug),
+      )
+    : [];
+---
+
+<article>
+  <header class="max-w-[var(--measure)]">
+    <h1 class="text-[1.875rem] sm:text-[2.25rem]">{entry.data.title}</h1>
+    <p class="meta mt-3">{meta.join(' · ')}</p>
+    {
+      entry.data.stack.length > 0 && (
+        <p class="meta mt-1">
+          {t('project.stack')}: {entry.data.stack.join(', ')}
+        </p>
+      )
+    }
+    <p class="mt-4 text-body">{entry.data.summary}</p>
+  </header>
+
+  <div class="prose mt-8 max-w-[var(--measure)]">
+    <Content />
+  </div>
+
+  <footer class="mt-12 max-w-[var(--measure)] border-t border-hairline pt-5">
+    <dl class="meta flex flex-col gap-2">
+      {
+        entry.data.attackTechniques.length > 0 && (
+          <div class="flex flex-wrap gap-x-2">
+            <dt class="text-muted">{t('entry.techniques')}:</dt>
+            <dd>{entry.data.attackTechniques.join(', ')}</dd>
+          </div>
+        )
+      }
+      {
+        relatedWriteups.length > 0 && (
+          <div class="flex flex-wrap gap-x-2">
+            <dt class="text-muted">{t('project.relatedWriteups')}:</dt>
+            <dd class="flex flex-wrap gap-x-2">
+              {relatedWriteups.map((writeup) => (
+                <a href={localePath(lang, 'writeups', splitId(writeup.id).slug)}>
+                  {writeup.data.title}
+                </a>
+              ))}
+            </dd>
+          </div>
+        )
+      }
+    </dl>
+
+    <p class="mt-6">
+      <a href={localePath(lang, 'projects')}>{t('entry.backToIndex')}</a>
+    </p>
+  </footer>
+</article>

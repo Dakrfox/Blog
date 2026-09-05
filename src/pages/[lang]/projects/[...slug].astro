@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import MaintenanceBanner from '../../../components/MaintenanceBanner.astro';
+import ProjectArticle from '../../../components/ProjectArticle.astro';
+import { getProjects, splitId, translationKeyOf, type Project } from '../../../lib/content';
+import {
+  LOCALES,
+  assertLocale,
+  localePath,
+  otherLocale,
+  useTranslations,
+  type Locale,
+} from '../../../i18n';
+
+export async function getStaticPaths() {
+  const all = await getProjects();
+
+  const byKey = new Map<string, Map<Locale, Project>>();
+  for (const entry of all) {
+    const key = translationKeyOf(entry);
+    const { lang } = splitId(entry.id);
+    if (!byKey.has(key)) byKey.set(key, new Map());
+    byKey.get(key)!.set(lang, entry);
+  }
+
+  return [...byKey.values()].flatMap((byLang) => {
+    const anyEntry = [...byLang.values()][0]!;
+    const slug = splitId(anyEntry.id).slug;
+    return LOCALES.map((lang) => ({
+      params: { lang, slug },
+      props: { entry: byLang.get(lang) ?? null, hasTranslation: byLang.size > 1 },
+    }));
+  });
+}
+
+type Props = { entry: Project | null; hasTranslation: boolean };
+
+const lang = assertLocale(Astro.params.lang);
+const { entry, hasTranslation } = Astro.props as Props;
+const t = useTranslations(lang);
+const slug = Astro.params.slug!;
+
+const siblingPath = localePath(otherLocale(lang), 'projects', slug);
+const altPath = hasTranslation ? siblingPath : null;
+---
+
+<BaseLayout
+  lang={lang}
+  title={entry ? entry.data.title : t('lang.unavailable')}
+  description={entry ? entry.data.summary : t('lang.unavailable')}
+  current="projects"
+  altPath={altPath}
+  switchPath={siblingPath}
+  noindex={!entry}
+>
+  {
+    entry ? (
+      <>
+        <MaintenanceBanner lang={lang} id="projects" messageKey="banner.projectsMaintenance" />
+        <ProjectArticle entry={entry} lang={lang} />
+      </>
+    ) : (
+      <div class="max-w-[var(--measure)]">
+        <h1 class="text-[1.75rem]">{t('lang.unavailable')}</h1>
+        <p class="mt-5">
+          <a href={localePath(lang, 'projects')}>{t('lang.goToIndex')}</a>
+        </p>
+      </div>
+    )
+  }
+</BaseLayout>

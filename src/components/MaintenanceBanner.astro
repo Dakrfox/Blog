@@ -1,29 +1,28 @@
 ---
-import { useTranslations, type Locale } from '../i18n';
+import { useTranslations, type Locale, type UIKey } from '../i18n';
 
 interface Props {
   lang: Locale;
+  id: string;
+  messageKey: UIKey;
 }
 
-const { lang } = Astro.props;
+const { lang, id, messageKey } = Astro.props;
 const t = useTranslations(lang);
 
-const STORAGE_KEY = 'writeups-maintenance-dismissed';
+const textId = `${id}-maintenance-text`;
+const storageKey = `${id}-maintenance-dismissed`;
 ---
 
-<dialog
-  id="writeups-maintenance-dialog"
-  aria-labelledby="writeups-maintenance-text"
-  data-storage-key={STORAGE_KEY}
->
-  <p id="writeups-maintenance-text" class="meta">{t('banner.writeupsMaintenance')}</p>
-  <button type="button" id="writeups-maintenance-dismiss" class="pill mt-4">
+<dialog aria-labelledby={textId} data-storage-key={storageKey} class="maintenance-dialog">
+  <p id={textId} class="meta">{t(messageKey)}</p>
+  <button type="button" class="pill mt-4 maintenance-dismiss">
     {t('banner.dismiss')}
   </button>
 </dialog>
 
 <style>
-  dialog#writeups-maintenance-dialog {
+  .maintenance-dialog {
     max-width: var(--measure);
     width: calc(100% - 2.5rem);
     border: var(--rule) solid var(--border);
@@ -32,14 +31,14 @@ const STORAGE_KEY = 'writeups-maintenance-dismissed';
     margin: auto;
   }
 
-  dialog#writeups-maintenance-dialog::backdrop {
+  .maintenance-dialog::backdrop {
     background: rgb(0 0 0 / 45%);
   }
 </style>
 
 <script>
-  const dialog = document.querySelector<HTMLDialogElement>('#writeups-maintenance-dialog');
-  const dismissButton = document.querySelector<HTMLButtonElement>('#writeups-maintenance-dismiss');
+  const dialog = document.querySelector<HTMLDialogElement>('.maintenance-dialog');
+  const dismissButton = dialog?.querySelector<HTMLButtonElement>('.maintenance-dismiss');
 
   if (dialog && dismissButton) {
     const key = dialog.dataset.storageKey!;

@@ -4,6 +4,7 @@ export const CONTACT_EMAIL = 'nivaner+connect@gmail.com';
 
 export const PROFILES: { label: string; url: string }[] = [
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/nimartine' },
+  { label: 'GitHub', url: 'https://github.com/Dakrfox' },
 ];
 
 export const NAV_THRESHOLDS = {

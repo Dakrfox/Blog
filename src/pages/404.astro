@@ -2,10 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { DEFAULT_LOCALE, localePath, useTranslations } from '../i18n';
 
-/* Un solo 404 para todo el sitio. Cloudflare Pages sirve /404.html para
- * cualquier ruta sin match, y no hay forma de saber el idioma del visitante
- * sin ejecutar código en el servidor. Se rinde en el idioma por defecto con
- * salida a ambos índices. */
 const lang = DEFAULT_LOCALE;
 const t = useTranslations(lang);
 ---

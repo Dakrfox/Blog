@@ -72,3 +72,10 @@ desktop.ini
 # el propio documento califica como riesgo #1. Vive en local; CLAUDE.md
 # resume la parte operativa (§8, §9, §13).
 arquitectura-sitio-personal.md
+
+# Notas de código: el "por qué" que antes vivía en comentarios inline.
+# Fuera del repo porque, aunque no repite ningún dato personal literal,
+# señalar en texto plano qué categorías de información fueron excluidas
+# (teléfono, DoB, correo personal, ciudad) ya es información útil para
+# reconocimiento sobre el repo público. Vive en local.
+notas-codigo.md

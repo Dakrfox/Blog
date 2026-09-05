@@ -12,14 +12,6 @@ import {
   type Locale,
 } from '../../../i18n';
 
-/**
- * §4.3 — traducción parcial con fallback explícito.
- *
- * Se genera una ruta por idioma para cada par de traducción, incluso cuando
- * la entrada no existe en ese idioma. La que falta rinde un aviso en vez de
- * un 404: el switch de idioma nunca lleva a una página rota. Los avisos van
- * con `noindex` para no meter contenido delgado en el índice de búsqueda.
- */
 export async function getStaticPaths() {
   const all = await getWriteups();
 
@@ -48,8 +40,6 @@ const { entry, hasTranslation } = Astro.props as Props;
 const t = useTranslations(lang);
 const slug = Astro.params.slug!;
 
-// La ruta hermana existe siempre: cuando no hay traducción rinde el aviso.
-// El switch va ahí; `hreflang` solo se anuncia si es traducción de verdad.
 const siblingPath = localePath(otherLocale(lang), 'writeups', slug);
 const altPath = hasTranslation ? siblingPath : null;
 ---

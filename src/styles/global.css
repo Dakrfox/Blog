@@ -1,9 +1,6 @@
 @import 'tailwindcss';
 @import './tokens.css';
 
-/* Expone los tokens de rol como utilidades de Tailwind.
- * `inline` es obligatorio: hace que Tailwind emita `var(--accent)` en vez de
- * congelar el hex, que es lo que permite que el modo oscuro funcione. */
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-subtle: var(--bg-subtle);
@@ -20,8 +17,6 @@
   --font-mono: var(--font-family-mono);
 }
 
-/* --- Fuentes (§7.3: cero recursos de terceros, todo self-hosted) --------
- * WOFF2, subconjunto latín, dos pesos por familia. Sin cursivas. */
 @font-face {
   font-family: 'Spectral';
   src: url('/fonts/spectral-latin-400-normal.woff2') format('woff2');
@@ -91,8 +86,6 @@
     text-wrap: balance;
   }
 
-  /* Enlace de prosa: óxido, subrayado siempre (§8.3).
-   * El hover NO cambia el color; engrosa el subrayado (D-15). */
   a {
     color: var(--accent);
     text-decoration: underline;
@@ -106,7 +99,6 @@
     text-decoration-thickness: 2px;
   }
 
-  /* Anillo de foco visible: no negociable (§8.2). */
   :where(a, button, summary, input, select, [tabindex]):focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
@@ -119,8 +111,6 @@
     margin: 0;
   }
 
-  /* §8.6: los bloques de código y logs hacen scroll dentro de su contenedor,
-   * nunca desbordan el layout. */
   pre {
     font-family: var(--font-family-mono);
     font-size: 0.8125rem;
@@ -158,11 +148,6 @@
 }
 
 @layer components {
-  /* Título de entrada en un índice.
-   * Difiere del enlace de prosa a propósito: en un listado el título es el
-   * ancla de la fila, no un enlace dentro de una frase. Va en color de
-   * titular y sin subrayado, y es el único sitio donde vive :visited
-   * (§8.3 / D-16). */
   .entry-link {
     font-family: var(--font-family-serif);
     color: var(--fg-heading);
@@ -185,8 +170,6 @@
     color: var(--accent-visited);
   }
 
-  /* Metadatos: son datos, no prosa. La monoespaciada lo comunica sin
-   * necesidad de etiquetas (§8.4). */
   .meta {
     font-family: var(--font-family-mono);
     font-size: 0.75rem;
@@ -195,7 +178,6 @@
     letter-spacing: -0.01em;
   }
 
-  /* Ancla visual única del sitio (§8.5 / D-17, D-20). */
   .pill {
     display: inline-flex;
     align-items: center;
@@ -216,9 +198,6 @@
     text-decoration: none;
   }
 
-  /* Ítems de navegación: neutros e iguales entre sí. El indicador de sección
-   * activa usa regla neutra oscura, no óxido, para no tener dos señales
-   * naranjas compitiendo (§8.2 / D-17). */
   .nav-link {
     font-family: var(--font-family-sans);
     font-size: 0.9375rem;
@@ -239,7 +218,6 @@
     border-bottom-color: var(--fg-heading);
   }
 
-  /* Cuerpo de artículo: Spectral sostiene texto largo (§8.4). */
   .prose {
     font-family: var(--font-family-serif);
     font-size: 1.0625rem;

@@ -3,9 +3,6 @@ import { otherLocale, useTranslations, localePath, type Locale } from '../i18n';
 
 interface Props {
   lang: Locale;
-  /** Ruta equivalente en el otro idioma. `null` cuando el par de traducción
-   *  no existe: el switch cae al índice del otro idioma en vez de romperse
-   *  (§4.3). */
   altPath?: string | null;
 }
 

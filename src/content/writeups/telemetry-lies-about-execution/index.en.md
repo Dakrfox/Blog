@@ -17,15 +17,8 @@ status: published
 
 ## What the alert said
 
-<!-- §9 OPSEC: synthetic data only. No customer domains, IPs, tickets, or
-     hostnames. Generate the sample values for the article. -->
-
 ## What actually happened
 
 ## Detection
-
-<!-- §2.4 — an offensive or `both` write-up MUST close here: the query, the
-     rule, the log source, and the conditions under which it fails. A write-up
-     that ends at "and this is how it runs" is amateur content. -->
 
 ### Where this detection fails

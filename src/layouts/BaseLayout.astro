@@ -10,16 +10,8 @@ interface Props {
   title: string;
   description: string;
   current?: Section | 'home' | null;
-  /** Ruta equivalente en el otro idioma, o `null` si no existe el par.
-   *  Solo alimenta `hreflang`: anunciar como alternativa una página que en
-   *  realidad no es traducción degrada el SEO. */
   altPath?: string | null;
-  /** Destino del switch de idioma. Por defecto `altPath`, pero puede apuntar
-   *  a una página de aviso de traducción ausente, que sí existe y es mejor
-   *  destino que el home (§4.3). */
   switchPath?: string | null;
-  /** Para páginas de aviso de traducción ausente: contenido delgado que no
-   *  debe entrar al índice de búsqueda. */
   noindex?: boolean;
 }
 
@@ -54,9 +46,6 @@ const pageTitle = current === 'home' ? SITE_NAME : `${title} · ${SITE_NAME}`;
     {alternate && <link rel="alternate" hreflang={otherLang} href={alternate} />}
     {defaultHref && <link rel="alternate" hreflang="x-default" href={defaultHref} />}
 
-    {/* §7.3 — cero recursos de terceros. Las fuentes son locales; se
-        precargan las dos que pintan el primer viewport. `crossorigin` es
-        obligatorio en preload de fuentes o el navegador descarga dos veces. */}
     <link
       rel="preload"
       as="font"

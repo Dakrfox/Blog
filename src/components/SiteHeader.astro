@@ -19,9 +19,6 @@ const t = useTranslations(lang);
     class="mx-auto flex max-w-[var(--measure-wide)] items-center justify-between gap-3 px-5 py-3.5"
   >
     <div class="flex items-center gap-3">
-      {/* Menú móvil sin JavaScript. `details` da la semántica de disclosure
-          y el estado abierto/cerrado gratis, lo que mantiene la página en
-          cero JS y compatible con `script-src 'self'` (§6.1, §7.3). */}
       <details class="sm:hidden">
         <summary
           class="flex cursor-pointer items-center [&::-webkit-details-marker]:hidden"
@@ -70,9 +67,6 @@ const t = useTranslations(lang);
       </nav>
       <span class="hidden sm:block"><LangSwitch lang={lang} altPath={altPath} /></span>
 
-      {/* Ancla visual del sitio: píldora en óxido con destino a Trayectoria,
-          visible SIEMPRE en móvil, nunca escondida tras el hamburguesa
-          (§8.5 / D-20). Responde la pregunta real de quien llega. */}
       <a class="pill" href={localePath(lang, 'about')}>{t('nav.about')}</a>
     </div>
   </div>

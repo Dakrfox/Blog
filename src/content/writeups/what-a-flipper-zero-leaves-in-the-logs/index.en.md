@@ -16,16 +16,8 @@ status: published
 
 ## Setup
 
-<!-- §9 — sanitize the lab: no internal addressing, no credentials in configs,
-     do not expose the real surface of the lab. -->
-
 ## Execution
 
 ## Detection
-
-<!-- §2.4, and the framing table in the document: "I cloned a credential"
-     reads negative in a SOC application. "This is what the attempt leaves in
-     the access control logs, and this is what the system does not record at
-     all" reads positive. Same experiment, different conclusion. -->
 
 ### Where this detection fails

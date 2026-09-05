@@ -35,9 +35,6 @@ const meta = [
     <dl class="meta flex flex-col gap-2">
       <div class="flex flex-wrap gap-x-2">
         <dt class="text-muted">{t('entry.techniques')}:</dt>
-        {/* Fase 6: estos IDs enlazarán a /[lang]/techniques/[id]. El modelo
-            híbrido de §13.3 garantiza que la página exista para toda técnica
-            referenciada, así que no habrá enlaces rotos. */}
         <dd>{entry.data.attackTechniques.join(', ')}</dd>
       </div>
       {

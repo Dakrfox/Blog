@@ -5,7 +5,6 @@ import { localePath, useTranslations, type Locale } from '../i18n';
 interface Props {
   entry: Writeup;
   lang: Locale;
-  /** Los índices filtrables necesitan los metadatos en el DOM. El home no. */
   filterable?: boolean;
 }
 
@@ -13,8 +12,6 @@ const { entry, lang, filterable = false } = Astro.props;
 const t = useTranslations(lang);
 const { slug } = splitId(entry.id);
 
-/* §8.4 — plataforma, técnica y perspectiva van en monoespaciada: son datos,
- * no prosa, y la fuente lo comunica sin necesidad de etiquetas. */
 const meta = [
   entry.data.platform,
   ...entry.data.attackTechniques,

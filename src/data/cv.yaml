@@ -1,32 +1,3 @@
-# cv.yaml — fuente única de verdad (§3.4 / D-04)
-#
-# Este archivo alimenta la página de trayectoria y, cuando exista el script,
-# el PDF descargable. Editar el PDF a mano es inútil: la siguiente build lo
-# sobrescribe (§13.6).
-#
-# Los campos de texto libre llevan variante por idioma (en/es) para no
-# duplicar el archivo completo. Los nombres propios (instituciones, empresas,
-# certificaciones, tecnologías) NO se traducen.
-#
-# ---------------------------------------------------------------------------
-# ANTES DE LLENAR ESTE ARCHIVO, LEER:
-#
-# §7.4 riesgo #4 — el historial de git es permanente. Lo que se commitea una
-# vez sigue recuperable aunque después se borre del archivo. No hay «lo quito
-# en el siguiente commit».
-#
-# §7.6 / D-12 — PROHIBIDO aquí: teléfono, dirección física, fecha de
-# nacimiento, fotografía. El PDF completo con datos de contacto se envía a
-# mano bajo solicitud, nunca desde el repositorio.
-#
-# §9 — OPSEC del empleador: cero dominios, IPs, tickets o casos de clientes,
-# ni siquiera parcialmente anonimizados. Los logros describen capacidad y
-# resultado, nunca el caso concreto.
-#
-# Estado: cargado desde el CV real (2026-09). `ubicacion` se deja en
-# «Colombia» sin ciudad a propósito.
-# ---------------------------------------------------------------------------
-
 perfil:
   en: >-
     IT professional with hands-on experience investigating email
@@ -52,14 +23,6 @@ ubicacion:
   en: 'Colombia'
   es: 'Colombia'
 
-educacion:
-  - titulo:
-      en: B.Sc. in Systems Engineering
-      es: Ingeniería de Sistemas
-    institucion: Universidad de la Costa
-    inicio: 2023
-    fin: 2023
-
 certificaciones:
   - nombre: CompTIA Security+ (SY0-701)
     emisor: CompTIA
@@ -71,7 +34,6 @@ experiencia:
   - rol:
       en: Technical Support Representative
       es: Representante de Soporte Técnico
-    empresa: Foundever (Twilio SendGrid)
     inicio: 2025-02
     fin: null
     logros:
@@ -115,7 +77,6 @@ experiencia:
   - rol:
       en: Customer Service Representative
       es: Representante de Servicio al Cliente
-    empresa: Teleperformance (Utilities Campaign)
     inicio: 2024
     fin: 2024
     logros:
@@ -130,7 +91,6 @@ experiencia:
   - rol:
       en: Fullstack Developer Jr. (Internship)
       es: Desarrollador Fullstack Jr. (Práctica)
-    empresa: Intelitech
     inicio: 2023
     fin: 2023
     logros:
@@ -142,6 +102,14 @@ experiencia:
           Desarrollé aplicaciones web en Python y JavaScript, con exposición
           a prácticas de codificación segura, flujos de autenticación y
           resolución de problemas de bases de datos.
+
+educacion:
+  - titulo:
+      en: B.Sc. in Systems Engineering
+      es: Ingeniería de Sistemas
+    institucion: Universidad de la Costa
+    inicio: 2023
+    fin: 2023
 
 skills:
   - categoria:

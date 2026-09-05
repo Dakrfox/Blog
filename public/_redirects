@@ -1,5 +1,1 @@
-# Cloudflare Pages — redirección de la raíz.
-# D-08: no hay idioma implícito en la raíz. `/` no sirve contenido, redirige.
-# Astro genera además un /index.html con meta-refresh para que `astro dev` y
-# cualquier host sin soporte de reglas se comporten igual.
 /    /en/    302

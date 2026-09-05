@@ -14,9 +14,6 @@ const t = useTranslations(lang);
 
 const writeups = await getWriteups(lang);
 
-/* §2.3 / D-06 — `perspective` es un filtro, no una sección. La vista por
- * defecto muestra todo el contenido junto: un filtro es una herramienta del
- * lector, una sección es una declaración de identidad. */
 const perspectives = [...new Set(writeups.map((entry) => entry.data.perspective))].sort();
 const platforms = [...new Set(writeups.map((entry) => entry.data.platform))].sort();
 const techniques = [...new Set(writeups.flatMap((entry) => entry.data.attackTechniques))].sort();
@@ -69,9 +66,6 @@ const techniques = [...new Set(writeups.flatMap((entry) => entry.data.attackTech
       </button>
     </div>
 
-    {/* Los textos viajan en atributos, no interpolados en el script.
-        `define:vars` obligaría a un script inline, que `script-src 'self'`
-        bloquea (§7.3). */}
     <p
       id="filter-results"
       class="meta mt-3"
@@ -102,10 +96,6 @@ const techniques = [...new Set(writeups.flatMap((entry) => entry.data.attackTech
 </style>
 
 <script>
-  /* Filtrado en cliente. Vanilla a propósito: una isla de framework aquí
-   * costaría una dependencia y un bundle para tres `select` (§6.3). Astro
-   * emite este bloque como archivo externo, así que sobrevive a
-   * `script-src 'self'`. */
   const form = document.querySelector<HTMLFormElement>('#writeup-filters');
   const results = document.querySelector<HTMLElement>('#filter-results');
   const empty = document.querySelector<HTMLElement>('#filter-empty');
@@ -128,8 +118,6 @@ const techniques = [...new Set(writeups.flatMap((entry) => entry.data.attackTech
         const itemTechniques = (item.dataset.techniques ?? '').split(' ');
 
         const match =
-          // `both` responde a los tres filtros de perspectiva, que es
-          // justamente la tesis del sitio (§2.1).
           (!perspective || itemPerspective === perspective || itemPerspective === 'both') &&
           (!platform || item.dataset.platform === platform) &&
           (!technique || itemTechniques.includes(technique));
@@ -153,7 +141,6 @@ const techniques = [...new Set(writeups.flatMap((entry) => entry.data.attackTech
       window.history.replaceState(null, '', url);
     };
 
-    // Estado inicial desde la query string: los filtros son compartibles.
     for (const name of ['perspective', 'platform', 'technique']) {
       const value = url.searchParams.get(name);
       const select = form.elements.namedItem(name) as HTMLSelectElement | null;
@@ -164,7 +151,6 @@ const techniques = [...new Set(writeups.flatMap((entry) => entry.data.attackTech
 
     form.addEventListener('change', apply);
     form.addEventListener('submit', (event) => event.preventDefault());
-    // `reset` dispara antes de que los valores cambien.
     form.addEventListener('reset', () => window.setTimeout(apply, 0));
     apply();
   }

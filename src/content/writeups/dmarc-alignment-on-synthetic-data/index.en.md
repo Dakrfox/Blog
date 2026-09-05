@@ -12,16 +12,9 @@ summary: >-
 status: published
 ---
 
-<!-- Sin par en español a propósito: ejercita el aviso de traducción ausente
-     de §4.3. Al cambiar de idioma en esta entrada, el sitio muestra el aviso
-     y ofrece el índice, no un 404. -->
-
 > Placeholder. Replace with the real write-up before publishing.
 
 ## The report
-
-<!-- §9 — SPF/DKIM/DMARC se explican EXCLUSIVAMENTE con datos sintéticos
-     generados para el artículo. Cero dominios reales del empleador. -->
 
 ## Reading the alignment
 

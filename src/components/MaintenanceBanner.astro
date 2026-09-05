@@ -8,15 +8,6 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-/* Aviso temporal: los write-ups reales todavía no existen en formato
- * publicable (§13.4 los usa como muestra sintética, ver footer.rights).
- * Vive solo en las páginas de la sección, no en BaseLayout entero, porque
- * el resto del sitio no tiene nada que disculpar. Se retira quitando este
- * componente de las dos páginas que lo importan, no con una flag.
- *
- * `<dialog>` nativo en vez de un div posicionado a mano: `showModal()` ya
- * trae foco atrapado, cierre con Escape y el ::backdrop, sin JS propio para
- * nada de eso. */
 const STORAGE_KEY = 'writeups-maintenance-dismissed';
 ---
 
@@ -47,10 +38,6 @@ const STORAGE_KEY = 'writeups-maintenance-dismissed';
 </style>
 
 <script>
-  /* Vanilla porque Astro externaliza este bloque a su propio archivo, así
-   * que sobrevive a `script-src 'self'` (mismo patrón que writeups/index.astro).
-   * El aviso se recuerda por navegador, no por sesión: quien ya lo cerró no
-   * necesita volver a verlo. */
   const dialog = document.querySelector<HTMLDialogElement>('#writeups-maintenance-dialog');
   const dismissButton = document.querySelector<HTMLButtonElement>('#writeups-maintenance-dismiss');
 
@@ -60,18 +47,13 @@ const STORAGE_KEY = 'writeups-maintenance-dismissed';
     const remember = () => {
       try {
         localStorage.setItem(key, '1');
-      } catch {
-        // Sin storage disponible el aviso vuelve a aparecer en la próxima
-        // visita, que es un fallback aceptable.
-      }
+      } catch {}
     };
 
     let alreadyDismissed = false;
     try {
       alreadyDismissed = localStorage.getItem(key) === '1';
-    } catch {
-      // Igual: si falla la lectura, se muestra el modal.
-    }
+    } catch {}
 
     if (!alreadyDismissed) dialog.showModal();
 
@@ -80,7 +62,6 @@ const STORAGE_KEY = 'writeups-maintenance-dismissed';
       dialog.close();
     });
 
-    // Cerrar con Escape o clic en el backdrop también cuenta como "ya lo vi".
     dialog.addEventListener('close', remember);
     dialog.addEventListener('click', (event) => {
       if (event.target === dialog) {

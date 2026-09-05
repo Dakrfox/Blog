@@ -8,7 +8,4 @@ summary: >-
 status: draft
 ---
 
-<!-- Fase 5. Candidata más directa para la primera entrada del blog: es
-     experiencia propia y tiene demanda de búsqueda (§12). -->
-
 > Placeholder.

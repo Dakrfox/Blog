@@ -1,63 +1,34 @@
-/* Tokens de diseño — §8 del documento de arquitectura.
- *
- * Regla que gobierna este archivo: los tokens son POR ROL, nunca por valor
- * (§8.3). Ningún componente debe escribir un hex literal.
- *
- * Dos paletas separadas y no intercambiables (§8.2 / D-14):
- *   --accent-*  color de marca. NO significa nada.
- *   --sev-*     severidad semántica dentro del contenido. SÍ significa.
- * Si alguna vez coinciden, la matriz ATT&CK deja de comunicar.
- */
-
 :root {
   color-scheme: light dark;
 
-  /* --- Neutros (§8.1) --------------------------------------------------- */
-  --bg: #ffffff;              /* blanco real, no crema: mantiene la paleta
-                                 fuera del cluster crema+terracota */
+  --bg: #ffffff;
   --bg-subtle: #faf9f8;
   --fg-heading: #0a0a0a;
-  --fg-body: #55524e;         /* gris cálido oscuro */
+  --fg-body: #55524e;
   --fg-muted: #7c7873;
-  --border: #e3e0dc;          /* hairline */
+  --border: #e3e0dc;
 
-  /* --- Acento óxido (§8.1) ---------------------------------------------- */
-  --accent: #b4451f;          /* 5.5:1 sobre blanco */
-  --accent-hover: #b4451f;    /* mismo valor a propósito: el hover NO cambia
-                                 de color, engrosa el subrayado (D-15).
-                                 El token existe por rol, no por valor. */
-  --accent-visited: #7e2f13;  /* más oscuro y desaturado: cambia luminosidad
-                                 además de tono, porque la discriminación
-                                 rojo-naranja es donde falla la visión
-                                 daltónica más frecuente (§8.3) */
-  --accent-contrast: #ffffff; /* texto sobre relleno óxido (píldora) */
+  --accent: #b4451f;
+  --accent-hover: #b4451f;
+  --accent-visited: #7e2f13;
+  --accent-contrast: #ffffff;
 
-  /* --- Severidad semántica (§8.2) --------------------------------------- */
-  /* Separadas del óxido en tono y luminosidad. Solo se usan dentro del
-   * contenido (matriz de cobertura, hallazgos), nunca en cromo de interfaz. */
   --sev-critical: #a11020;
   --sev-high: #8a5300;
   --sev-medium: #6b6b00;
   --sev-low: #1f6b3b;
   --sev-info: #4a4a4a;
 
-  /* --- Tipografía (§8.4) ------------------------------------------------ */
   --font-family-serif: 'Spectral', Georgia, 'Times New Roman', serif;
   --font-family-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-family-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
-  /* --- Métrica ---------------------------------------------------------- */
-  --measure: 34rem;           /* ancho de lectura */
-  --measure-wide: 52rem;      /* índices y tablas */
+  --measure: 34rem;
+  --measure-wide: 52rem;
   --gutter: 1.25rem;
   --rule: 1px;
 }
 
-/* --- Modo oscuro (§14: propuesta, pendiente de validación) --------------
- * El óxido necesita variante más clara para conservar contraste (§8.3).
- * El visitado en oscuro invierte la estrategia: en vez de oscurecer,
- * desatura y aclara. Sigue cambiando luminosidad respecto al normal.
- */
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0f0e0d;

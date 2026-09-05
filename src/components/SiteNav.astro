@@ -12,17 +12,6 @@ interface Props {
 const { lang, current, class: className = '' } = Astro.props;
 const t = useTranslations(lang);
 
-/* §12 / criterios de publicación.
- *
- * Un ítem aparece en el menú cuando se cumplen DOS condiciones: la sección
- * está implementada y el contenido alcanza el umbral. Los umbrales viven en
- * config.ts. Un blog con una sola entrada que anuncia futuras entradas resta
- * credibilidad, así que la navegación se descubre sola en vez de depender de
- * que alguien se acuerde de enlazarla.
- *
- * `implemented` se pone en true al construir cada fase (§11). Sin esa
- * condición, alcanzar el umbral generaría un enlace a una página inexistente.
- */
 const [writeups, projects, posts, techniques] = await Promise.all([
   getWriteups(),
   getProjects(),
@@ -30,20 +19,13 @@ const [writeups, projects, posts, techniques] = await Promise.all([
   getCoveredTechniques(),
 ]);
 
-/** Un par de traducción es una sola pieza de contenido, no dos. */
 const distinct = (entries: { id: string; data: { translationKey?: string } }[]) =>
   new Set(entries.map(translationKeyOf)).size;
 
-/* «Trayectoria» no aparece aquí a propósito: es la píldora del header
- * (§8.5 / D-17). Los ítems de esta lista son neutros e iguales entre sí;
- * jerarquizarlos contradiría el propósito del sitio. */
 const items = [
   { key: 'writeups', label: t('nav.writeups'), implemented: true, count: distinct(writeups), threshold: NAV_THRESHOLDS.writeups },
-  // Fase 4
   { key: 'projects', label: t('nav.projects'), implemented: false, count: distinct(projects), threshold: NAV_THRESHOLDS.projects },
-  // Fase 5
   { key: 'blog', label: t('nav.blog'), implemented: false, count: distinct(posts), threshold: NAV_THRESHOLDS.blog },
-  // Fase 6
   { key: 'coverage', label: t('nav.coverage'), implemented: false, count: techniques.length, threshold: NAV_THRESHOLDS.coverage },
 ] as const;
 

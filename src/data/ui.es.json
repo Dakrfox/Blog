@@ -17,6 +17,9 @@
   "writeups.title": "Write-ups",
   "writeups.description": "Análisis técnicos de ejercicios y laboratorios. Cada entrada ofensiva cierra en detección.",
 
+  "banner.writeupsMaintenance": "Los write-ups están en mantenimiento. Lo que ves abajo es contenido de muestra, todavía no es una publicación real.",
+  "banner.dismiss": "Cerrar",
+
   "about.title": "Trayectoria",
   "about.description": "Formación, certificaciones, experiencia y roadmap de especialización.",
   "about.profile": "Perfil",

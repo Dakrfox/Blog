@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import MaintenanceBanner from '../../../components/MaintenanceBanner.astro';
 import WriteupItem from '../../../components/WriteupItem.astro';
 import { getWriteups } from '../../../lib/content';
 import { LOCALES, assertLocale, localePath, otherLocale, useTranslations } from '../../../i18n';
@@ -30,6 +31,8 @@ const techniques = [...new Set(writeups.flatMap((entry) => entry.data.attackTech
 >
   <h1 class="text-[2rem]">{t('writeups.title')}</h1>
   <p class="mt-4 max-w-[var(--measure)]">{t('writeups.description')}</p>
+
+  <MaintenanceBanner lang={lang} />
 
   <form
     id="writeup-filters"

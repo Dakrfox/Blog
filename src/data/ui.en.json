@@ -17,6 +17,9 @@
   "writeups.title": "Write-ups",
   "writeups.description": "Technical analysis of exercises and labs. Every offensive entry closes on detection.",
 
+  "banner.writeupsMaintenance": "Write-ups are under maintenance. What you see below is placeholder sample content, not a real publication yet.",
+  "banner.dismiss": "Dismiss",
+
   "about.title": "Background",
   "about.description": "Education, certifications, experience, and specialization roadmap.",
   "about.profile": "Profile",

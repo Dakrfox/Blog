@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import MaintenanceBanner from '../../../components/MaintenanceBanner.astro';
 import WriteupArticle from '../../../components/WriteupArticle.astro';
 import { getWriteups, splitId, translationKeyOf, type Writeup } from '../../../lib/content';
 import {
@@ -64,7 +65,10 @@ const altPath = hasTranslation ? siblingPath : null;
 >
   {
     entry ? (
-      <WriteupArticle entry={entry} lang={lang} />
+      <>
+        <MaintenanceBanner lang={lang} />
+        <WriteupArticle entry={entry} lang={lang} />
+      </>
     ) : (
       <div class="max-w-[var(--measure)]">
         <h1 class="text-[1.75rem]">{t('lang.unavailable')}</h1>

@@ -16,65 +16,175 @@
 # en el siguiente commit».
 #
 # §7.6 / D-12 — PROHIBIDO aquí: teléfono, dirección física, fecha de
-# nacimiento, fotografía, correo personal. El PDF completo con datos de
-# contacto se envía a mano bajo solicitud, nunca desde el repositorio.
+# nacimiento, fotografía. El PDF completo con datos de contacto se envía a
+# mano bajo solicitud, nunca desde el repositorio.
 #
 # §9 — OPSEC del empleador: cero dominios, IPs, tickets o casos de clientes,
 # ni siquiera parcialmente anonimizados. Los logros describen capacidad y
 # resultado, nunca el caso concreto.
 #
-# Estado: esqueleto. Todas las entradas están marcadas TODO a la espera del
-# CV real (pendiente §14).
+# Estado: cargado desde el CV real (2026-09). `ubicacion` se deja en
+# «Colombia» sin ciudad a propósito.
 # ---------------------------------------------------------------------------
 
 perfil:
-  en: 'TODO: professional summary, 3-4 lines.'
-  es: 'TODO: resumen profesional, 3-4 líneas.'
+  en: >-
+    IT professional with hands-on experience investigating email
+    authentication, DNS, and account-abuse issues in a high-volume enterprise
+    environment. Daily work includes analyzing SPF, DKIM, and DMARC failures,
+    tracing root cause through Splunk logs, and documenting findings for
+    escalation. CompTIA Security+ certified, currently completing SOC Analyst
+    training on LetsDefend across phishing, malware, and network-intrusion
+    scenarios. B.Sc. in Systems Engineering with working knowledge of Linux,
+    networking fundamentals, and Python. Seeking a Tier 1 SOC Analyst role.
+  es: >-
+    Profesional de TI con experiencia práctica investigando autenticación de
+    correo, DNS y abuso de cuentas en un entorno empresarial de alto volumen.
+    El trabajo diario incluye analizar fallos de SPF, DKIM y DMARC, rastrear
+    la causa raíz en logs de Splunk, y documentar hallazgos para escalamiento.
+    Certificado en CompTIA Security+, completando actualmente el
+    entrenamiento SOC Analyst de LetsDefend sobre phishing, malware e
+    intrusión de red. Ingeniero de Sistemas con conocimiento práctico de
+    Linux, fundamentos de redes y Python. En búsqueda de un rol de SOC
+    Analyst Tier 1.
 
 ubicacion:
-  en: 'TODO: city, country'
-  es: 'TODO: ciudad, país'
+  en: 'Colombia'
+  es: 'Colombia'
 
-educacion: []
-# - titulo:
-#     en: Degree name
-#     es: Nombre del título
-#   institucion: Institución
-#   inicio: 2019
-#   fin: 2023
-#   nota:
-#     en: Optional one-line note
-#     es: Nota opcional de una línea
+educacion:
+  - titulo:
+      en: B.Sc. in Systems Engineering
+      es: Ingeniería de Sistemas
+    institucion: Universidad de la Costa
+    inicio: 2023
+    fin: 2023
 
-certificaciones: []
-# estado: obtenida | en-curso | planeada
-# - nombre: CompTIA Security+ (SY0-701)
-#   emisor: CompTIA
-#   fecha: 2026-03
-#   estado: obtenida
-#   url: null
+certificaciones:
+  - nombre: CompTIA Security+ (SY0-701)
+    emisor: CompTIA
+    fecha: 2026-09
+    estado: obtenida
+    url: null
 
-experiencia: []
-# - rol:
-#     en: Role
-#     es: Rol
-#   empresa: Empresa
-#   inicio: 2024-02
-#   fin: null          # null significa «actualidad»
-#   logros:
-#     - en: Impact, without naming customers, domains, or tickets.
-#       es: Impacto, sin nombrar clientes, dominios ni tickets.
+experiencia:
+  - rol:
+      en: Technical Support Representative
+      es: Representante de Soporte Técnico
+    empresa: Foundever (Twilio SendGrid)
+    inicio: 2025-02
+    fin: null
+    logros:
+      - en: >-
+          Analyze email headers and authentication failures (SPF, DKIM,
+          DMARC) to distinguish spoofing and impersonation attempts from
+          customer misconfiguration, using MXToolbox, WhatIsMyDNS, and
+          Splunk.
+        es: >-
+          Analizo encabezados de correo y fallos de autenticación (SPF,
+          DKIM, DMARC) para distinguir intentos de spoofing y suplantación
+          de errores de configuración del cliente, usando MXToolbox,
+          WhatIsMyDNS y Splunk.
+      - en: >-
+          Review accounts flagged for potential abuse or compromise,
+          correlating sending patterns and DNS configuration against
+          expected baselines to determine whether activity is malicious.
+        es: >-
+          Reviso cuentas marcadas por posible abuso o compromiso,
+          correlacionando patrones de envío y configuración DNS contra
+          líneas base esperadas para determinar si la actividad es
+          maliciosa.
+      - en: >-
+          Support Twilio Verify (OTP/2FA) and messaging compliance workflows
+          including A2P 10DLC, Toll-Free verification, and WhatsApp Business
+          API account reviews, applying identity-verification and
+          anti-fraud requirements.
+        es: >-
+          Doy soporte a Twilio Verify (OTP/2FA) y a los flujos de
+          cumplimiento de mensajería, incluyendo A2P 10DLC, verificación
+          Toll-Free y revisión de cuentas de WhatsApp Business API,
+          aplicando requisitos de verificación de identidad y antifraude.
+      - en: >-
+          Investigate and document 1,500+ cases in English and Spanish
+          across deliverability, messaging, and account-administration
+          queues, escalating unresolved issues with full technical context.
+        es: >-
+          Investigo y documento más de 1.500 casos en inglés y español en
+          colas de entregabilidad, mensajería y administración de cuentas,
+          escalando los casos no resueltos con contexto técnico completo.
+  - rol:
+      en: Customer Service Representative
+      es: Representante de Servicio al Cliente
+    empresa: Teleperformance (Utilities Campaign)
+    inicio: 2024
+    fin: 2024
+    logros:
+      - en: >-
+          Handled sensitive customer and billing data under strict
+          confidentiality and compliance requirements in a high-volume
+          bilingual environment.
+        es: >-
+          Manejé datos sensibles de clientes y facturación bajo requisitos
+          estrictos de confidencialidad y cumplimiento en un entorno bilingüe
+          de alto volumen.
+  - rol:
+      en: Fullstack Developer Jr. (Internship)
+      es: Desarrollador Fullstack Jr. (Práctica)
+    empresa: Intelitech
+    inicio: 2023
+    fin: 2023
+    logros:
+      - en: >-
+          Developed web applications in Python and JavaScript, gaining
+          exposure to secure coding practices, authentication flows, and
+          database troubleshooting.
+        es: >-
+          Desarrollé aplicaciones web en Python y JavaScript, con exposición
+          a prácticas de codificación segura, flujos de autenticación y
+          resolución de problemas de bases de datos.
 
-skills: []
-# - categoria:
-#     en: Detection and monitoring
-#     es: Detección y monitoreo
-#   items: [Wazuh, Suricata, Sysmon]
+skills:
+  - categoria:
+      en: Monitoring and log analysis
+      es: Monitoreo y análisis de logs
+    items: [Splunk]
+  - categoria:
+      en: Email and DNS security
+      es: Seguridad de correo y DNS
+    items: [SPF, DKIM, DMARC, MXToolbox, WhatIsMyDNS]
+  - categoria:
+      en: Authentication and anti-fraud
+      es: Autenticación y antifraude
+    items: ['Twilio Verify', 'OTP/2FA', 'A2P 10DLC', 'WhatsApp Business API']
+  - categoria:
+      en: Incident handling and ticketing
+      es: Gestión de incidentes y tickets
+    items: [Zendesk, Jira]
+  - categoria:
+      en: Frameworks and concepts
+      es: Marcos y conceptos
+    items: ['MITRE ATT&CK', 'Cyber Kill Chain', 'IOC/IOA']
+  - categoria:
+      en: Operating systems
+      es: Sistemas operativos
+    items: ['Linux (Red Hat, Ubuntu)', Windows]
+  - categoria:
+      en: Scripting and data
+      es: Scripting y datos
+    items: [Python, JavaScript, MySQL, Snowflake]
+  - categoria:
+      en: Languages
+      es: Idiomas
+    items: ['Spanish (native)', 'English (B2)']
 
-roadmap: []
-# estado: hecho | en-curso | pendiente
-# - hito:
-#     en: Milestone
-#     es: Hito
-#   estado: en-curso
-#   objetivo: 2026-Q4
+roadmap:
+  - hito:
+      en: LetsDefend — SOC Analyst Learning Path
+      es: LetsDefend — Ruta de aprendizaje SOC Analyst
+    estado: en-curso
+    objetivo: null
+  - hito:
+      en: CompTIA CySA+
+      es: CompTIA CySA+
+    estado: pendiente
+    objetivo: null

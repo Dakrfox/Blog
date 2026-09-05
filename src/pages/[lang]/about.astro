@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { cv, pick, formatRange } from '../../data/cv';
-import { CONTACT_EMAIL, CV_PDF_AVAILABLE } from '../../config';
+import { CONTACT_EMAIL, CV_PDF_AVAILABLE, PROFILES } from '../../config';
 import { LOCALES, assertLocale, localePath, otherLocale, useTranslations } from '../../i18n';
 
 export function getStaticPaths() {
@@ -35,6 +35,13 @@ const present = t('about.present');
 
     <p class="meta mt-5 flex flex-wrap gap-x-4">
       <a href={`mailto:${CONTACT_EMAIL}`}>{t('about.contact')}</a>
+      {
+        PROFILES.map((profile) => (
+          <a href={profile.url} rel="me noopener">
+            {profile.label}
+          </a>
+        ))
+      }
       {CV_PDF_AVAILABLE && <a href="/cv.pdf">{t('about.downloadCv')}</a>}
     </p>
   </header>

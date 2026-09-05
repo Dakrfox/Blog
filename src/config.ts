@@ -4,14 +4,15 @@
  *  `site` de astro.config.mjs. */
 export const SITE_NAME = 'Nicolás';
 
-/** §7.6 / D-11: alias dedicado vía Cloudflare Email Routing. Nunca el correo
- *  personal, nunca un formulario. */
-export const CONTACT_EMAIL = 'contacto@example.com';
+/** §7.6 / D-11: idealmente un alias dedicado vía Cloudflare Email Routing,
+ *  no un correo personal directo. Provisional: sin dominio propio todavía
+ *  (TODO §14), se usa este alias de Gmail hasta que exista el alias real. */
+export const CONTACT_EMAIL = 'nivaner+connect@gmail.com';
 
 /** Perfiles públicos. Sin teléfono, dirección, fecha de nacimiento ni foto
  *  (§7.6 / D-12). */
 export const PROFILES: { label: string; url: string }[] = [
-  // { label: 'LinkedIn', url: 'https://www.linkedin.com/in/...' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/nimartine' },
   // { label: 'GitHub', url: 'https://github.com/...' },
 ];
 

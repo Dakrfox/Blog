@@ -8,7 +8,7 @@
   "nav.coverage": "Cobertura",
 
   "home.tagline": "Estudio cómo funcionan los ataques para poder detectarlos.",
-  "home.deck": "Analista de seguridad en Barranquilla. Write-ups, laboratorio propio y notas de campo.",
+  "home.deck": "Candidato a SOC Analyst Tier 1, certificado en CompTIA Security+ · Colombia. Write-ups etiquetados con ATT&CK, laboratorio propio, notas de campo.",
   "home.latestWriteups": "Últimos write-ups",
   "home.seeAllWriteups.one": "Ver el write-up",
   "home.seeAllWriteups.other": "Ver los {count} write-ups",

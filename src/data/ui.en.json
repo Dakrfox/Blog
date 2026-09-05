@@ -8,7 +8,7 @@
   "nav.coverage": "Coverage",
 
   "home.tagline": "I study how attacks work so I can detect them.",
-  "home.deck": "Security analyst based in Barranquilla. Write-ups, home lab, and field notes.",
+  "home.deck": "SOC Analyst Tier 1 candidate, CompTIA Security+ certified · Colombia. ATT&CK-tagged write-ups, home lab, field notes.",
   "home.latestWriteups": "Latest write-ups",
   "home.seeAllWriteups.one": "See the write-up",
   "home.seeAllWriteups.other": "See all {count} write-ups",

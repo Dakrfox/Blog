@@ -6,7 +6,7 @@ stack: [OPNsense, Suricata, Sysmon, Wazuh]
 repoUrl: null
 startDate: 2025-11-01
 lastUpdated: 2026-08-20
-relatedWriteups: [what-a-flipper-zero-leaves-in-the-logs]
+relatedWriteups: [building-a-blue-team-homelab]
 attackTechniques: [T1078]
 summary: >-
   Segmented lab built to generate real telemetry rather than to run services:

@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import MaintenanceBanner from '../../../components/MaintenanceBanner.astro';
+// Disabled once real write-ups shipped (banner said "not a real publication yet").
+// Kept for future maintenance windows — see MaintenanceBanner.astro.
+// import MaintenanceBanner from '../../../components/MaintenanceBanner.astro';
 import WriteupArticle from '../../../components/WriteupArticle.astro';
 import { getWriteups, splitId, translationKeyOf, type Writeup } from '../../../lib/content';
 import {
@@ -56,7 +58,7 @@ const altPath = hasTranslation ? siblingPath : null;
   {
     entry ? (
       <>
-        <MaintenanceBanner lang={lang} id="writeups" messageKey="banner.writeupsMaintenance" />
+        {/* <MaintenanceBanner lang={lang} id="writeups" messageKey="banner.writeupsMaintenance" /> */}
         <WriteupArticle entry={entry} lang={lang} />
       </>
     ) : (

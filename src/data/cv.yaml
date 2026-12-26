@@ -1,23 +1,23 @@
 perfil:
   en: >-
-    IT professional with hands-on experience investigating email
-    authentication, DNS, and account-abuse issues in a high-volume enterprise
-    environment. Daily work includes analyzing SPF, DKIM, and DMARC failures,
-    tracing root cause through Splunk logs, and documenting findings for
-    escalation. CompTIA Security+ certified, currently completing SOC Analyst
-    training on LetsDefend across phishing, malware, and network-intrusion
-    scenarios. B.Sc. in Systems Engineering with working knowledge of Linux,
-    networking fundamentals, and Python. Seeking a Tier 1 SOC Analyst role.
+    I'm a systems engineer who likes finding out why things break and building
+    something so they don't break the same way twice. I trace authentication and
+    DNS problems through logs until the evidence explains them, I've built web
+    applications with Python and JavaScript, and I use language models to speed
+    up analysis and development. I explain what I find clearly, in English and
+    Spanish. Security runs through all of it: I'm CompTIA Security+ certified, I
+    keep a Wazuh and Sysmon lab that I write about here, and I'm learning to
+    secure applications built on AI.
   es: >-
-    Profesional de TI con experiencia práctica investigando autenticación de
-    correo, DNS y abuso de cuentas en un entorno empresarial de alto volumen.
-    El trabajo diario incluye analizar fallos de SPF, DKIM y DMARC, rastrear
-    la causa raíz en logs de Splunk, y documentar hallazgos para escalamiento.
-    Certificado en CompTIA Security+, completando actualmente el
-    entrenamiento SOC Analyst de LetsDefend sobre phishing, malware e
-    intrusión de red. Ingeniero de Sistemas con conocimiento práctico de
-    Linux, fundamentos de redes y Python. En búsqueda de un rol de SOC
-    Analyst Tier 1.
+    Soy ingeniero de sistemas y me gusta entender por qué fallan las cosas y
+    construir algo para que no vuelvan a fallar igual. Sigo problemas de
+    autenticación y DNS a través de los logs hasta que la evidencia los explica,
+    he desarrollado aplicaciones web con Python y JavaScript, y uso modelos de
+    lenguaje para agilizar el análisis y el desarrollo. Explico con claridad lo
+    que encuentro, en inglés y español. La seguridad está presente en todo ello:
+    tengo la certificación CompTIA Security+, mantengo un laboratorio con Wazuh y
+    Sysmon sobre el que escribo aquí, y estoy aprendiendo a proteger aplicaciones
+    construidas con IA.
 
 ubicacion:
   en: 'Colombia'
@@ -67,13 +67,21 @@ experiencia:
           Toll-Free y revisión de cuentas de WhatsApp Business API,
           aplicando requisitos de verificación de identidad y antifraude.
       - en: >-
+          Query data with SQL in Snowflake and use Grafana to support
+          investigations.
+        es: >-
+          Consulto datos con SQL en Snowflake y uso Grafana para sustentar
+          las investigaciones.
+      - en: >-
           Investigate and document 1,500+ cases in English and Spanish
           across deliverability, messaging, and account-administration
-          queues, escalating unresolved issues with full technical context.
+          queues, escalating unresolved issues with full technical context,
+          with a customer satisfaction (CSAT) score above 90%.
         es: >-
           Investigo y documento más de 1.500 casos en inglés y español en
           colas de entregabilidad, mensajería y administración de cuentas,
-          escalando los casos no resueltos con contexto técnico completo.
+          escalando los casos no resueltos con contexto técnico completo y
+          con una satisfacción del cliente (CSAT) superior al 90%.
   - rol:
       en: Customer Service Representative
       es: Representante de Servicio al Cliente
@@ -88,6 +96,12 @@ experiencia:
           Manejé datos sensibles de clientes y facturación bajo requisitos
           estrictos de confidencialidad y cumplimiento en un entorno bilingüe
           de alto volumen.
+      - en: >-
+          Supported account access and secure transactions, including platform
+          troubleshooting.
+        es: >-
+          Di soporte al acceso a cuentas y a transacciones seguras, incluida
+          la resolución de fallos de la plataforma.
   - rol:
       en: Fullstack Developer Jr. (Internship)
       es: Desarrollador Fullstack Jr. (Práctica)
@@ -113,9 +127,9 @@ educacion:
 
 skills:
   - categoria:
-      en: Monitoring and log analysis
-      es: Monitoreo y análisis de logs
-    items: [Splunk]
+      en: Detection and log analysis
+      es: Detección y análisis de logs
+    items: [Splunk, Wazuh, Sysmon, Grafana]
   - categoria:
       en: Email and DNS security
       es: Seguridad de correo y DNS
@@ -125,31 +139,41 @@ skills:
       es: Autenticación y antifraude
     items: ['Twilio Verify', 'OTP/2FA', 'A2P 10DLC', 'WhatsApp Business API']
   - categoria:
-      en: Incident handling and ticketing
-      es: Gestión de incidentes y tickets
-    items: [Zendesk, Jira]
-  - categoria:
       en: Frameworks and concepts
       es: Marcos y conceptos
     items: ['MITRE ATT&CK', 'Cyber Kill Chain', 'IOC/IOA']
+  - categoria:
+      en: Development
+      es: Desarrollo
+    items: [Python, JavaScript, Astro, 'Tailwind CSS', 'Git/GitHub']
+  - categoria:
+      en: Data and business tools
+      es: Datos y herramientas de negocio
+    items: [MySQL, Snowflake, Salesforce, Zendesk, Jira]
   - categoria:
       en: Operating systems
       es: Sistemas operativos
     items: ['Linux (Red Hat, Ubuntu)', Windows]
   - categoria:
-      en: Scripting and data
-      es: Scripting y datos
-    items: [Python, JavaScript, MySQL, Snowflake]
-  - categoria:
       en: Languages
       es: Idiomas
-    items: ['Spanish (native)', 'English (B2)']
+    items: ['Spanish (native)', 'English (B2+)']
 
 roadmap:
   - hito:
       en: LetsDefend — SOC Analyst Learning Path
       es: LetsDefend — Ruta de aprendizaje SOC Analyst
     estado: en-curso
+    objetivo: null
+  - hito:
+      en: AI-assisted triage and detection projects
+      es: Proyectos de triage y detección asistidos por IA
+    estado: pendiente
+    objetivo: null
+  - hito:
+      en: LLM application security (OWASP Top 10 for LLM Applications)
+      es: Seguridad de aplicaciones LLM (OWASP Top 10 for LLM Applications)
+    estado: pendiente
     objetivo: null
   - hito:
       en: CompTIA CySA+

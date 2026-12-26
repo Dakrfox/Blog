@@ -13,6 +13,10 @@ const cvDate = z.union([z.number(), z.string(), z.date()]).transform((value) => 
 
 const cvSchema = z.object({
   perfil: l10n,
+  ruta: z.array(z.object({ titulo: l10n, detalle: l10n })).default([]),
+  enfoque: z
+    .array(z.object({ area: z.enum(['development', 'ai']), titulo: l10n, texto: l10n }))
+    .default([]),
   ubicacion: l10n,
   educacion: z
     .array(

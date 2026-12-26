@@ -40,6 +40,38 @@ const present = t('about.present');
   </header>
 
   {
+    cv.ruta.length > 0 && (
+      <section class="about-section">
+        <h2 class="section-title">{t('about.journey')}</h2>
+        <ol class="route flex flex-col gap-8" data-area="security">
+          {cv.ruta.map((paso) => (
+            <li>
+              <h3 class="text-[1.0625rem]">{pick(paso.titulo, lang)}</h3>
+              <p class="prose mt-2 text-[1rem]">{pick(paso.detalle, lang)}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
+
+  {
+    cv.enfoque.length > 0 && (
+      <section class="about-section">
+        <h2 class="section-title">{t('about.focus')}</h2>
+        <div class="flex flex-col gap-6">
+          {cv.enfoque.map((item) => (
+            <div data-area={item.area}>
+              <h3 class="text-[1.25rem] text-area">{pick(item.titulo, lang)}</h3>
+              <p class="prose mt-2 text-[1rem]">{pick(item.texto, lang)}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
     cv.certificaciones.length > 0 && (
       <section class="about-section">
         <h2 class="section-title">{t('about.certifications')}</h2>

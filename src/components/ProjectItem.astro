@@ -14,15 +14,12 @@ const { slug } = splitId(entry.id);
 const meta = [t(`project.status.${entry.data.status}`), ...entry.data.stack];
 ---
 
-<article class="project-item">
-  <h3 class="text-[1.1875rem] leading-snug">
+<article class="project-item" data-area={entry.data.area}>
+  <p class="area-tag">{t(`area.${entry.data.area}`)}</p>
+  <h3 class="mt-2 text-[1.375rem]">
     <a class="entry-link" href={localePath(lang, 'projects', slug)}>{entry.data.title}</a>
-    {
-      entry.data.draft && (
-        <span class="meta ml-2 align-middle uppercase">[{t('entry.draft')}]</span>
-      )
-    }
+    {entry.data.draft && <span class="meta ml-2 align-middle">[{t('entry.draft')}]</span>}
   </h3>
   <p class="meta mt-1">{meta.join(' · ')}</p>
-  <p class="mt-2 max-w-[var(--measure)]">{entry.data.summary}</p>
+  <p class="mt-3 max-w-[var(--measure)]">{entry.data.summary}</p>
 </article>

@@ -1,0 +1,80 @@
+---
+import type { MarkdownHeading } from 'astro';
+import type { Area } from '../lib/content';
+import { useTranslations, type Locale } from '../i18n';
+
+interface Props {
+  lang: Locale;
+  headings: MarkdownHeading[];
+  area: Area;
+}
+
+const { lang, headings, area } = Astro.props;
+const t = useTranslations(lang);
+const sections = headings.filter((heading) => heading.depth === 2);
+---
+
+<div class="band read-progress" aria-hidden="true"><span data-area={area}></span></div>
+
+<article class="entry-body">
+  {
+    sections.length > 2 && (
+      <nav class="entry-toc" aria-labelledby="toc-title">
+        <h2 id="toc-title" class="text-[0.9375rem]">
+          {t('entry.onThisPage')}
+        </h2>
+        <ol class="mt-3 flex flex-col gap-2 text-[0.9375rem] leading-snug">
+          {sections.map((heading) => (
+            <li>
+              <a class="toc-link" href={`#${heading.slug}`}>
+                {heading.text}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )
+  }
+  <div class="min-w-0 max-w-[var(--measure)]">
+    <div class="prose">
+      <slot />
+    </div>
+    <footer class="mt-14 border-t border-hairline pt-6">
+      <slot name="footer" />
+    </footer>
+  </div>
+</article>
+
+<style>
+  .entry-body {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .toc-link {
+    color: var(--fg-body);
+    text-decoration-color: transparent;
+  }
+
+  .toc-link:hover {
+    color: var(--fg-body);
+    text-decoration-color: currentColor;
+  }
+
+  @media (min-width: 60rem) {
+    .entry-body {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 14rem);
+      gap: 5rem;
+      justify-content: space-between;
+    }
+
+    .entry-toc {
+      order: 1;
+      position: sticky;
+      top: 7rem;
+      align-self: start;
+      max-height: calc(100vh - 9rem);
+      overflow-y: auto;
+    }
+  }
+</style>

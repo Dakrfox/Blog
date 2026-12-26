@@ -22,12 +22,14 @@ const projects = await getProjects(lang);
   current="projects"
   altPath={localePath(otherLocale(lang), 'projects')}
 >
-  <h1 class="text-[2rem]">{t('projects.title')}</h1>
-  <p class="mt-4 max-w-[var(--measure)]">{t('projects.description')}</p>
+  <header slot="masthead" class="pt-10 pb-14 sm:pt-16 sm:pb-20">
+    <h1 class="page-title">{t('projects.title')}</h1>
+    <p class="mt-4 max-w-[var(--measure)] text-lg">{t('projects.description')}</p>
+  </header>
 
   <MaintenanceBanner lang={lang} id="projects" messageKey="banner.projectsMaintenance" />
 
-  <div class="mt-8 flex flex-col gap-6">
+  <div class="flex flex-col gap-10">
     {projects.map((entry) => <ProjectItem entry={entry} lang={lang} />)}
   </div>
 </BaseLayout>

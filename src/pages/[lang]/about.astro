@@ -21,8 +21,8 @@ const present = t('about.present');
   current="about"
   altPath={localePath(otherLocale(lang), 'about')}
 >
-  <header class="max-w-[var(--measure)]">
-    <h1 class="text-[2rem]">{t('about.title')}</h1>
+  <header slot="masthead" class="max-w-[var(--measure)] pt-10 pb-14 sm:pt-16 sm:pb-20">
+    <h1 class="page-title">{t('about.title')}</h1>
     <p class="meta mt-3">{pick(cv.ubicacion, lang)}</p>
     <p class="prose mt-5">{pick(cv.perfil, lang)}</p>
 
@@ -41,12 +41,12 @@ const present = t('about.present');
 
   {
     cv.certificaciones.length > 0 && (
-      <section class="mt-12 max-w-[var(--measure)] border-t border-hairline pt-6">
-        <h2 class="text-[1.375rem]">{t('about.certifications')}</h2>
-        <ul class="mt-5 flex flex-col gap-4">
+      <section class="about-section">
+        <h2 class="section-title">{t('about.certifications')}</h2>
+        <ul class="flex flex-col gap-4">
           {cv.certificaciones.map((item) => (
             <li>
-              <p class="font-serif text-[1.0625rem] text-heading">
+              <p class="text-[1.0625rem] font-medium text-heading">
                 {item.url ? <a href={item.url}>{item.nombre}</a> : item.nombre}
               </p>
               <p class="meta mt-1">
@@ -61,9 +61,9 @@ const present = t('about.present');
 
   {
     cv.experiencia.length > 0 && (
-      <section class="mt-12 max-w-[var(--measure)] border-t border-hairline pt-6">
-        <h2 class="text-[1.375rem]">{t('about.experience')}</h2>
-        <ol class="mt-5 flex flex-col gap-7">
+      <section class="about-section">
+        <h2 class="section-title">{t('about.experience')}</h2>
+        <ol class="route flex flex-col gap-10" data-area="security">
           {cv.experiencia.map((item) => (
             <li>
               <h3 class="text-[1.0625rem]">{pick(item.rol, lang)}</h3>
@@ -87,9 +87,9 @@ const present = t('about.present');
 
   {
     cv.educacion.length > 0 && (
-      <section class="mt-12 max-w-[var(--measure)] border-t border-hairline pt-6">
-        <h2 class="text-[1.375rem]">{t('about.education')}</h2>
-        <ul class="mt-5 flex flex-col gap-5">
+      <section class="about-section">
+        <h2 class="section-title">{t('about.education')}</h2>
+        <ul class="flex flex-col gap-5">
           {cv.educacion.map((item) => (
             <li>
               <h3 class="text-[1.0625rem]">{pick(item.titulo, lang)}</h3>
@@ -107,9 +107,9 @@ const present = t('about.present');
 
   {
     cv.skills.length > 0 && (
-      <section class="mt-12 max-w-[var(--measure)] border-t border-hairline pt-6">
-        <h2 class="text-[1.375rem]">{t('about.skills')}</h2>
-        <dl class="mt-5 flex flex-col gap-4">
+      <section class="about-section">
+        <h2 class="section-title">{t('about.skills')}</h2>
+        <dl class="flex flex-col gap-4">
           {cv.skills.map((group) => (
             <div>
               <dt class="font-sans text-[0.9375rem] text-heading">
@@ -125,12 +125,12 @@ const present = t('about.present');
 
   {
     cv.roadmap.length > 0 && (
-      <section class="mt-12 max-w-[var(--measure)] border-t border-hairline pt-6">
-        <h2 class="text-[1.375rem]">{t('about.roadmap')}</h2>
-        <ul class="mt-5 flex flex-col gap-4">
+      <section class="about-section">
+        <h2 class="section-title">{t('about.roadmap')}</h2>
+        <ul class="flex flex-col gap-4">
           {cv.roadmap.map((item) => (
             <li>
-              <p class="font-serif text-[1.0625rem] text-heading">{pick(item.hito, lang)}</p>
+              <p class="text-[1.0625rem] font-medium text-heading">{pick(item.hito, lang)}</p>
               <p class="meta mt-1">
                 {t(`roadmap.${item.estado}`)}
                 {item.objetivo ? ` · ${item.objetivo}` : ''}

@@ -60,17 +60,22 @@ accionable. Si algo aquí contradice el documento, gana el documento.
 
 - **Tokens por rol, nunca hex literales.** Todo vive en `src/styles/tokens.css`.
   Un componente que escriba `#B4451F` está mal.
-- **El acento óxido solo aparece en cuatro sitios:** píldora de trayectoria,
-  enlaces de texto, estado visitado en índices, y anillo de foco. En ningún
-  otro lugar.
-- **`--accent-*` y `--sev-*` son paletas distintas y no se mezclan** (D-14).
-  El color de marca no significa nada; el de severidad sí. Si coincidieran, la
+- **Base petróleo y un color por área.** Ciberseguridad es cian, desarrollo es
+  azul lavanda y AI engineering es magenta (`--area-*`). El color de área
+  siempre va acompañado del nombre del área, nunca solo.
+- **La línea de cada área significa algo:** continua si hay publicaciones,
+  discontinua si está en construcción. Se calcula en `AreaRoutes.astro`.
+- **`--accent-*` se reserva** para enlaces, acción principal (`.pill`), foco y
+  selección. La banda de cabecera redefine los roles con `--band-*`.
+- **`--accent-*`, `--area-*` y `--sev-*` son paletas distintas y no se mezclan**
+  (D-14). El acento no significa nada, el área indica el tema; el de severidad sí. Si coincidieran, la
   matriz ATT&CK dejaría de comunicar.
 - **El hover no cambia de color**, engrosa el subrayado (D-15).
 - **`:visited` solo en índices**, con cambio de luminosidad además de tono
   (D-16). Implementado en `.entry-link`.
-- **Indicador de sección activa en neutro oscuro**, no en óxido: dos señales
-  naranjas compiten.
+- **Indicador de sección activa en neutro**, no en color de acento.
+- **Animaciones solo con CSS**, ligadas al scroll y dentro de
+  `prefers-reduced-motion: no-preference`. Sin soporte, todo queda visible.
 - **Mobile-first a 380px.** Bloques de código y tablas hacen scroll dentro de
   su contenedor, nunca desbordan el layout.
 - **Cero recursos de terceros** (D-10). Las fuentes son locales en
@@ -116,6 +121,8 @@ de detección con la query o regla concreta y sus condiciones de fallo.
 - **Sufijo de idioma en el nombre** (`index.en.md`), no subcarpetas `en/`/`es/`.
 - **Slugs en inglés y kebab-case** siempre, sin importar el idioma del
   contenido, para que la URL no cambie si después se traduce.
+- **El área vive en el frontmatter:** `area: security | development | ai`
+  (`security` si se omite). `cover` es la imagen opcional del índice.
 - **La fecha vive en el frontmatter**, nunca en el nombre de la carpeta.
 - **El etiquetado ATT&CK debe ser consistente desde el primer artículo**
   (§3.5). Retroetiquetar decenas de write-ups es prohibitivamente costoso. Sin
@@ -141,6 +148,8 @@ Que el código exista y que la sección esté enlazada en el menú son cosas
 separadas. `src/components/SiteNav.astro` calcula la visibilidad en cada build
 a partir de `NAV_THRESHOLDS` en `src/config.ts`. Para exponer una sección
 nueva hay que poner `implemented: true` en su fila **y** alcanzar el umbral.
+Write-ups y proyectos se muestran desde la primera entrada publicada; Home y
+About me, siempre.
 
 ## Estado por fases (§11)
 

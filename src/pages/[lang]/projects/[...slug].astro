@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import MaintenanceBanner from '../../../components/MaintenanceBanner.astro';
+import EntryMasthead from '../../../components/EntryMasthead.astro';
 import ProjectArticle from '../../../components/ProjectArticle.astro';
 import { getProjects, splitId, translationKeyOf, type Project } from '../../../lib/content';
 import {
@@ -53,6 +54,7 @@ const altPath = hasTranslation ? siblingPath : null;
   switchPath={siblingPath}
   noindex={!entry}
 >
+  {entry && <EntryMasthead slot="masthead" entry={entry} lang={lang} />}
   {
     entry ? (
       <>
@@ -61,7 +63,7 @@ const altPath = hasTranslation ? siblingPath : null;
       </>
     ) : (
       <div class="max-w-[var(--measure)]">
-        <h1 class="text-[1.75rem]">{t('lang.unavailable')}</h1>
+        <h1 class="section-title">{t('lang.unavailable')}</h1>
         <p class="mt-5">
           <a href={localePath(lang, 'projects')}>{t('lang.goToIndex')}</a>
         </p>

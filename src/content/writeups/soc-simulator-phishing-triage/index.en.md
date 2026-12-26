@@ -1,6 +1,8 @@
 ---
 title: "My First SOC Simulator: Catching Fake Emails (Explained Simply)"
 date: 2026-09-21
+area: security
+cover: ./SS-THM-001.png
 perspective: defensive
 platform: TryHackMe SOC Simulator
 difficulty: easy

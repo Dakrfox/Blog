@@ -5,6 +5,8 @@ import { glob } from 'astro/loaders';
 const LANGS = ['en', 'es'] as const;
 const PERSPECTIVE = ['offensive', 'defensive', 'both'] as const;
 
+const AREA = ['security', 'development', 'ai'] as const;
+
 const attackTechnique = z
   .string()
   .regex(/^T\d{4}(\.\d{3})?$/, 'ID ATT&CK inválido. Formato esperado: T1059 o T1059.001');
@@ -32,6 +34,7 @@ const localized = {
   lang: z.enum(LANGS).optional(),
   translationKey: z.string().optional(),
   summary: z.string().max(280),
+  area: z.enum(AREA).default('security'),
 };
 
 const writeups = defineCollection({
@@ -40,8 +43,9 @@ const writeups = defineCollection({
     pattern: '**/index.{en,es}.{md,mdx}',
     generateId: idFromLocalizedEntry('writeups'),
   }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     ...localized,
+    cover: image().optional(),
     date: z.coerce.date(),
     perspective: z.enum(PERSPECTIVE),
     platform: z.string(),

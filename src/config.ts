@@ -9,8 +9,8 @@ export const PROFILES: { label: string; url: string }[] = [
 
 export const NAV_THRESHOLDS = {
   about: 0,
-  writeups: 3,
-  projects: 2,
+  writeups: 1,
+  projects: 1,
   blog: 1,
   coverage: 6,
 } as const;

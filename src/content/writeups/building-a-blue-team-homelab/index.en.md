@@ -1,6 +1,8 @@
 ---
 title: "Building a Blue Team Homelab: Wazuh, Sysmon, and What Broke Along the Way"
 date: 2026-09-14
+area: security
+cover: ./wazuh-dashboard.jpeg
 perspective: defensive
 platform: Home lab
 difficulty: medium
@@ -112,7 +114,7 @@ Installing the agent:
 ```powershell
 curl.exe -L -o wazuh-agent.msi https://packages.wazuh.com/4.x/windows/wazuh-agent-4.9.0-1.msi
 
-msiexec.exe /i wazuh-agent.msi /q WAZUH_MANAGER="192.168.206.138" WAZUH_AGENT_NAME="win-server"
+msiexec.exe /i wazuh-agent.msi /q WAZUH_MANAGER="192.0.2.10" WAZUH_AGENT_NAME="win-server"
 
 NET START WazuhSvc
 ```
@@ -141,9 +143,9 @@ That's the theory. Here's what actually happened.
 The agent installed cleanly and the service ran. But the log looped:
 
 ```
-wazuh-agent: INFO: Trying to connect to server ([192.168.206.138]:1514/tcp).
-wazuh-agent: INFO: Closing connection to server ([192.168.206.138]:1514/tcp).
-wazuh-agent: INFO: Requesting a key from server: 192.168.206.138
+wazuh-agent: INFO: Trying to connect to server ([192.0.2.10]:1514/tcp).
+wazuh-agent: INFO: Closing connection to server ([192.0.2.10]:1514/tcp).
+wazuh-agent: INFO: Requesting a key from server: 192.0.2.10
 wazuh-agent: INFO: Waiting for server reply
 wazuh-agent: ERROR: Duplicate agent name: win-server (from manager)
 wazuh-agent: ERROR: Unable to add agent (from manager)
@@ -169,7 +171,7 @@ Cheap checks first.
 **Network?**
 
 ```powershell
-ping 192.168.206.138              # timed out
+ping 192.0.2.10                   # timed out
 Test-NetConnection -Port 1514     # TcpTestSucceeded: True
 ```
 
@@ -338,7 +340,7 @@ Re-enrolling the agent, which now had an invalid key:
 
 ```powershell
 cd "C:\Program Files (x86)\ossec-agent"
-.\agent-auth.exe -m 192.168.206.138 -A win-server
+.\agent-auth.exe -m 192.0.2.10 -A win-server
 NET STOP WazuhSvc
 NET START WazuhSvc
 ```

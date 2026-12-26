@@ -1,0 +1,43 @@
+---
+import type { Project, Writeup } from '../lib/content';
+import { useTranslations, type Locale } from '../i18n';
+
+interface Props {
+  entry: Writeup | Project;
+  lang: Locale;
+}
+
+const { entry, lang } = Astro.props;
+const t = useTranslations(lang);
+const day = (date: Date) => date.toISOString().slice(0, 10);
+
+const facts =
+  entry.collection === 'writeups'
+    ? [
+        [t('entry.date'), day(entry.data.date)],
+        [t('entry.platform'), entry.data.platform],
+        [t('entry.difficulty'), t(`difficulty.${entry.data.difficulty}`)],
+        [t('entry.perspective'), t(`perspective.${entry.data.perspective}`)],
+      ]
+    : [
+        [t('project.lastUpdated'), day(entry.data.lastUpdated)],
+        [t('project.state'), t(`project.status.${entry.data.status}`)],
+        ...(entry.data.stack.length > 0 ? [[t('project.stack'), entry.data.stack.join(', ')]] : []),
+      ];
+---
+
+<header class="pt-10 pb-12 sm:pt-16 sm:pb-16" data-area={entry.data.area}>
+  <h1 class="page-title max-w-[20em]">{entry.data.title}</h1>
+  <p class="mt-6 max-w-[var(--measure)] text-lg">{entry.data.summary}</p>
+  <p class="area-tag mt-8">{t(`area.${entry.data.area}`)}</p>
+  <dl class="mt-4 flex flex-wrap gap-x-10 gap-y-4">
+    {
+      facts.map(([label, value]) => (
+        <div>
+          <dt class="meta">{label}</dt>
+          <dd class="text-heading">{value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</header>

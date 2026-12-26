@@ -1,17 +1,39 @@
+/*
+  Paletas con roles separados:
+  - --accent-*: enlaces, foco y acción principal.
+  - --area-*:   área temática (seguridad, desarrollo, AI). Siempre va con texto.
+  - --sev-*:    severidad. No se mezcla con las anteriores (D-14).
+  - --band-*:   banda petróleo de cabecera, igual en modo claro y oscuro.
+*/
 :root {
   color-scheme: light dark;
 
-  --bg: #ffffff;
-  --bg-subtle: #faf9f8;
-  --fg-heading: #0a0a0a;
-  --fg-body: #55524e;
-  --fg-muted: #7c7873;
-  --border: #e3e0dc;
+  --bg: #f3f7f8;
+  --bg-subtle: #e6eef0;
+  --fg-heading: #0b1f29;
+  --fg-body: #33474f;
+  --fg-muted: #526870;
+  --border: #c5d3d7;
 
-  --accent: #b4451f;
-  --accent-hover: #b4451f;
-  --accent-visited: #7e2f13;
+  --accent: #0b6478;
+  --accent-hover: #0b6478;
+  --accent-visited: #5b4a86;
   --accent-contrast: #ffffff;
+
+  --area-security: #0b7285;
+  --area-development: #3d55c9;
+  --area-ai: #a5307c;
+
+  --band-bg: #0c303c;
+  --band-heading: #f2f9fa;
+  --band-body: #c3d8dd;
+  --band-muted: #9dbac1;
+  --band-border: #2b5461;
+  --band-accent: #62d8e7;
+  --band-accent-contrast: #082029;
+  --band-area-security: #4fd0e1;
+  --band-area-development: #a3b7ff;
+  --band-area-ai: #f09bdb;
 
   --sev-critical: #a11020;
   --sev-high: #8a5300;
@@ -23,25 +45,32 @@
   --font-family-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-family-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
-  --measure: 34rem;
-  --measure-wide: 52rem;
+  --measure: 40rem;
+  --measure-wide: 72rem;
   --gutter: 1.25rem;
   --rule: 1px;
+  --route: 3px;
+  --radius: 0.5rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f0e0d;
-    --bg-subtle: #171514;
-    --fg-heading: #f5f3f0;
-    --fg-body: #b8b3ad;
-    --fg-muted: #8b857e;
-    --border: #2a2724;
+    --bg: #0b1720;
+    --bg-subtle: #13242e;
+    --fg-heading: #eef5f6;
+    --fg-body: #b9c9ce;
+    --fg-muted: #8fa5ac;
+    --border: #28404b;
 
-    --accent: #e8734a;
-    --accent-hover: #e8734a;
-    --accent-visited: #c9a18e;
-    --accent-contrast: #14100e;
+    --accent: #62d8e7;
+    --accent-hover: #62d8e7;
+    --accent-visited: #b9a9e6;
+    --accent-contrast: #082029;
+
+    --area-security: #4fd0e1;
+    --area-development: #a3b7ff;
+    --area-ai: #f09bdb;
 
     --sev-critical: #f0808c;
     --sev-high: #d9a441;

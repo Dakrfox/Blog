@@ -1,6 +1,8 @@
 ---
 title: "Building a Blue Team Homelab: Wazuh, Sysmon, and What Broke Along the Way"
 date: 2026-09-14
+area: security
+cover: ./wazuh-dashboard.jpeg
 perspective: defensive
 platform: Home lab
 difficulty: medium

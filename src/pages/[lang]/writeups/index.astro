@@ -4,7 +4,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 // Kept for future maintenance windows — see MaintenanceBanner.astro.
 // import MaintenanceBanner from '../../../components/MaintenanceBanner.astro';
 import WriteupItem from '../../../components/WriteupItem.astro';
-import { getWriteups } from '../../../lib/content';
+import { getWriteupsOrFallback } from '../../../lib/content';
 import { LOCALES, assertLocale, localePath, otherLocale, useTranslations } from '../../../i18n';
 
 export function getStaticPaths() {
@@ -14,7 +14,7 @@ export function getStaticPaths() {
 const lang = assertLocale(Astro.params.lang);
 const t = useTranslations(lang);
 
-const writeups = await getWriteups(lang);
+const writeups = await getWriteupsOrFallback(lang);
 
 const perspectives = [...new Set(writeups.map((entry) => entry.data.perspective))].sort();
 const platforms = [...new Set(writeups.map((entry) => entry.data.platform))].sort();
@@ -28,14 +28,16 @@ const techniques = [...new Set(writeups.flatMap((entry) => entry.data.attackTech
   current="writeups"
   altPath={localePath(otherLocale(lang), 'writeups')}
 >
-  <h1 class="text-[2rem]">{t('writeups.title')}</h1>
-  <p class="mt-4 max-w-[var(--measure)]">{t('writeups.description')}</p>
+  <header slot="masthead" class="pt-10 pb-14 sm:pt-16 sm:pb-20">
+    <h1 class="page-title">{t('writeups.title')}</h1>
+    <p class="mt-4 max-w-[var(--measure)] text-lg">{t('writeups.description')}</p>
+  </header>
 
   {/* <MaintenanceBanner lang={lang} id="writeups" messageKey="banner.writeupsMaintenance" /> */}
 
   <form
     id="writeup-filters"
-    class="mt-8 border-y border-hairline py-4"
+    class="border-b border-hairline pb-6"
     aria-label={t('filter.title')}
   >
     <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:gap-5">
@@ -78,7 +80,7 @@ const techniques = [...new Set(writeups.flatMap((entry) => entry.data.attackTech
     </p>
   </form>
 
-  <div id="writeup-list" class="mt-8 flex flex-col gap-6">
+  <div id="writeup-list" class="mt-10 flex flex-col gap-12">
     {writeups.map((entry) => <WriteupItem entry={entry} lang={lang} filterable />)}
   </div>
 
@@ -91,8 +93,10 @@ const techniques = [...new Set(writeups.flatMap((entry) => entry.data.attackTech
     font-size: 0.8125rem;
     color: var(--fg-heading);
     background: var(--bg);
+    border-radius: 0.25rem;
     border: var(--rule) solid var(--border);
     padding: 0.4rem 0.5rem;
+    min-height: 2.75rem;
     min-width: 9rem;
   }
 </style>

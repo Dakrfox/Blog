@@ -23,22 +23,24 @@ const distinct = (entries: { id: string; data: { translationKey?: string } }[]) 
   new Set(entries.map(translationKeyOf)).size;
 
 const items = [
+  { key: 'home', label: t('nav.home'), implemented: true, count: 1, threshold: 0 },
   { key: 'writeups', label: t('nav.writeups'), implemented: true, count: distinct(writeups), threshold: NAV_THRESHOLDS.writeups },
   { key: 'projects', label: t('nav.projects'), implemented: true, count: distinct(projects), threshold: NAV_THRESHOLDS.projects },
   { key: 'blog', label: t('nav.blog'), implemented: false, count: distinct(posts), threshold: NAV_THRESHOLDS.blog },
   { key: 'coverage', label: t('nav.coverage'), implemented: false, count: techniques.length, threshold: NAV_THRESHOLDS.coverage },
+  { key: 'about', label: t('nav.about'), implemented: true, count: 1, threshold: NAV_THRESHOLDS.about },
 ] as const;
 
 const visible = items.filter((item) => item.implemented && item.count >= item.threshold);
 ---
 
-<ul class={`flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6 ${className}`}>
+<ul class={`flex flex-wrap items-center gap-x-6 gap-y-1 ${className}`}>
   {
     visible.map((item) => (
       <li>
         <a
-          class="nav-link"
-          href={localePath(lang, item.key)}
+          class={item.key === 'about' ? 'pill' : 'nav-link'}
+          href={item.key === 'home' ? localePath(lang) : localePath(lang, item.key)}
           aria-current={current === item.key ? 'page' : undefined}
         >
           {item.label}

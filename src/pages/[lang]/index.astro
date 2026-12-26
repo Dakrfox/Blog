@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AreaRoutes from '../../components/AreaRoutes.astro';
 import WriteupItem from '../../components/WriteupItem.astro';
-import { getWriteups } from '../../lib/content';
+import { getWriteupsOrFallback } from '../../lib/content';
+import { cv, pick } from '../../data/cv';
 import { HOME_WRITEUP_COUNT } from '../../config';
 import {
   LOCALES,
@@ -20,7 +22,7 @@ const lang = assertLocale(Astro.params.lang);
 const t = useTranslations(lang);
 const tn = usePlural(lang);
 
-const writeups = await getWriteups(lang);
+const writeups = await getWriteupsOrFallback(lang);
 const latest = writeups.slice(0, HOME_WRITEUP_COUNT);
 ---
 
@@ -31,26 +33,37 @@ const latest = writeups.slice(0, HOME_WRITEUP_COUNT);
   current="home"
   altPath={localePath(otherLocale(lang))}
 >
-  <h1 class="max-w-[var(--measure)] text-[2.125rem] sm:text-[2.75rem]">
-    {t('home.tagline')}
-  </h1>
-
-  <p class="mt-5 max-w-[var(--measure)] text-body">{t('home.deck')}</p>
+  <Fragment slot="masthead">
+    <div class="pt-10 pb-12 sm:pt-16 sm:pb-14">
+      <h1 class="hero-title">
+        {t('home.tagline').split(/(?<=\.) /).map((sentence) => <span class="sm:block">{sentence} </span>)}
+      </h1>
+      <p class="mt-6 max-w-[var(--measure)] text-lg">{t('home.deck')}</p>
+      {
+        latest.length > 0 && (
+          <p class="mt-8">
+            <a class="pill" href={localePath(lang, 'writeups')}>
+              {t('home.readWriteups')}
+            </a>
+          </p>
+        )
+      }
+    </div>
+    <AreaRoutes lang={lang} />
+  </Fragment>
 
   {
     latest.length > 0 && (
-      <section class="mt-10 border-t border-hairline pt-6">
-        <h2 class="font-sans text-[0.8125rem] font-normal text-muted">
-          {t('home.latestWriteups')}
-        </h2>
+      <section>
+        <h2 class="section-title">{t('home.latestWriteups')}</h2>
 
-        <div class="mt-4 flex flex-col gap-5">
-          {latest.map((entry) => (
-            <WriteupItem entry={entry} lang={lang} />
+        <div class="mt-8 flex flex-col gap-14">
+          {latest.map((entry, index) => (
+            <WriteupItem entry={entry} lang={lang} lead={index === 0} />
           ))}
         </div>
 
-        <p class="mt-7">
+        <p class="mt-12">
           <a href={localePath(lang, 'writeups')}>
             {tn('home.seeAllWriteups', writeups.length)}
           </a>
@@ -58,4 +71,14 @@ const latest = writeups.slice(0, HOME_WRITEUP_COUNT);
       </section>
     )
   }
+
+  <section class="about-teaser">
+    <h2 class="section-title">{t('about.title')}</h2>
+    <div class="rise">
+      <p class="prose max-w-[var(--measure)]">{pick(cv.perfil, lang)}</p>
+      <p class="mt-6">
+        <a href={localePath(lang, 'about')}>{t('about.more')}</a>
+      </p>
+    </div>
+  </section>
 </BaseLayout>

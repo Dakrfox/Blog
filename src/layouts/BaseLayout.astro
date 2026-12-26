@@ -50,7 +50,7 @@ const pageTitle = current === 'home' ? SITE_NAME : `${title} · ${SITE_NAME}`;
       rel="preload"
       as="font"
       type="font/woff2"
-      href="/fonts/spectral-latin-400-normal.woff2"
+      href="/fonts/ibm-plex-sans-latin-500-normal.woff2"
       crossorigin
     />
     <link
@@ -62,8 +62,8 @@ const pageTitle = current === 'home' ? SITE_NAME : `${title} · ${SITE_NAME}`;
     />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f0e0d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0c303c" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c303c" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
@@ -87,8 +87,19 @@ const pageTitle = current === 'home' ? SITE_NAME : `${title} · ${SITE_NAME}`;
 
     <SiteHeader lang={lang} current={current} altPath={switchPath ?? altPath} />
 
-    <main id="content" class="mx-auto w-full max-w-[var(--measure-wide)] flex-1 px-5 py-10">
-      <slot />
+    <main id="content" class="w-full flex-1">
+      {
+        Astro.slots.has('masthead') && (
+          <div class="band">
+            <div class="shell">
+              <slot name="masthead" />
+            </div>
+          </div>
+        )
+      }
+      <div class="shell py-12 sm:py-16">
+        <slot />
+      </div>
     </main>
 
     <SiteFooter lang={lang} />

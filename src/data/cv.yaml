@@ -3,7 +3,7 @@ perfil:
     I'm a systems engineer who likes finding out why things break and building
     something so they don't break the same way twice. I'm CompTIA Security+
     certified and looking for my first blue team role, I come from JavaScript
-    development and I'm now going after Rust, and in AI engineering I care
+    development and I'm now moving on to Rust, and in AI engineering I care
     about quality, real returns and costs that don't get out of hand. I keep a
     Wazuh and Sysmon lab that I write about here, and I work in English and
     Spanish.
@@ -53,11 +53,11 @@ enfoque:
       es: Desarrollo
     texto:
       en: >-
-        I've worked mostly in JavaScript, taking my time with the MERN stack to
-        understand it properly. My next goal is to master Rust.
+        I've worked mostly in JavaScript, and I've taken the time to understand
+        the MERN stack properly through courses. My next goal is to master Rust.
       es: >-
-        He trabajado sobre todo en JavaScript, a un ritmo pausado con el stack
-        MERN para entenderlo bien. Mi siguiente meta es dominar Rust.
+        He trabajado sobre todo en JavaScript y me he tomado el tiempo de
+        entender bien el stack MERN en cursos. Mi siguiente meta es dominar Rust.
   - area: ai
     titulo:
       en: AI engineering

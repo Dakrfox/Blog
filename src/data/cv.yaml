@@ -143,9 +143,17 @@ skills:
       es: Marcos y conceptos
     items: ['MITRE ATT&CK', 'Cyber Kill Chain', 'IOC/IOA']
   - categoria:
+      en: AI tools
+      es: Herramientas de IA
+    items: [Claude, 'Claude Code', 'Prompt engineering', MCP, 'Agent Skills']
+  - categoria:
       en: Development
       es: Desarrollo
     items: [Python, JavaScript, Astro, 'Tailwind CSS', 'Git/GitHub']
+  - categoria:
+      en: Web stack studied in coursework
+      es: Stack web estudiado en cursos
+    items: [React, Next.js, Node.js, Express, PostgreSQL, MongoDB]
   - categoria:
       en: Data and business tools
       es: Datos y herramientas de negocio

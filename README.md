@@ -44,7 +44,8 @@ npm run new -- writeup "slug-in-english"   # also: project, post
 ```
 
 Creates the folder and the frontmatter skeleton with `status: draft`. A
-write-up without `attackTechniques` fails the build on purpose: consistent
+write-up without `attackTechniques` fails the build on purpose, unless
+`attackNote` explains why no technique applies: consistent
 ATT&CK tagging from the first article is what makes the coverage matrix
 possible later.
 

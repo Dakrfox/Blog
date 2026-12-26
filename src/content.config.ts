@@ -51,8 +51,12 @@ const writeups = defineCollection({
     platform: z.string(),
     difficulty: z.enum(['easy', 'medium', 'hard']),
     tools: z.array(z.string()).default([]),
-    attackTechniques: z.array(attackTechnique).min(1),
+    attackTechniques: z.array(attackTechnique),
+    attackNote: z.string().trim().min(1).optional(),
     status: z.enum(['draft', 'published']).default('draft'),
+  }).refine((data) => data.attackTechniques.length > 0 || data.attackNote, {
+    path: ['attackTechniques'],
+    message: 'Falta la técnica ATT&CK. Si ninguna aplica, explica el motivo en attackNote (§3.6).',
   }),
 });
 

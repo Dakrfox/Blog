@@ -291,6 +291,17 @@
     border-top: var(--route) solid currentColor;
   }
 
+  /* Vistas de hoja de cálculo: se desplazan dentro de su caja, como las tablas. */
+  .sheet-view {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  .sheet-view img {
+    width: 56rem;
+    max-width: none;
+  }
+
   .technique {
     border: var(--rule) solid var(--border);
     border-radius: 0.25rem;

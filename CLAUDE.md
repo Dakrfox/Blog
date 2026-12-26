@@ -91,6 +91,12 @@ accionable. Si algo aquí contradice el documento, gana el documento.
 - **Empleador actual:** cero dominios, IPs, tickets o casos de clientes. Ni
   siquiera parcialmente anonimizados. SPF/DKIM/DMARC se explican
   exclusivamente con datos sintéticos generados para el artículo.
+- **Excepción, correo propio:** un correo no solicitado recibido en el buzón
+  personal, sin relación con el empleador ni con clientes, puede analizarse con
+  los datos reales del remitente. Dominios, IPs y URLs van desactivados (`[.]`,
+  `hxxp`), sin enlaces activos. Se ocultan la dirección del destinatario y todo
+  identificador o token único del envío (Return-Path, Message-ID, parámetros de
+  URL), también en las capturas.
 - **Plataformas de entrenamiento:** revisar términos de servicio antes de
   publicar soluciones paso a paso. Salida segura: metodología e hipótesis
   descartadas, sin entregar la solución.
@@ -126,13 +132,16 @@ de detección con la query o regla concreta y sus condiciones de fallo.
 - **La fecha vive en el frontmatter**, nunca en el nombre de la carpeta.
 - **El etiquetado ATT&CK debe ser consistente desde el primer artículo**
   (§3.5). Retroetiquetar decenas de write-ups es prohibitivamente costoso. Sin
-  `attackTechniques` el build falla, y es intencional (§3.6).
+  `attackTechniques` el build falla, y es intencional (§3.6). Única excepción:
+  si ninguna técnica aplica, la lista va vacía y `attackNote` explica el motivo.
+  Nunca se inventa una etiqueta para pasar el build.
 - **`src/data/cv.yaml` es la fuente única de verdad del CV** (D-04). Para
   actualizar la trayectoria se edita ese archivo y nada más.
 
 ## Lista de verificación antes de publicar (§13.7)
 
-- [ ] Cero IPs, dominios, tickets o nombres de clientes reales
+- [ ] Cero IPs, dominios, tickets o nombres de clientes reales (salvo la
+      excepción de correo propio de §9, con datos desactivados)
 - [ ] Capturas revisadas por completo, no solo el área de interés: barras de
       título, pestañas del navegador, nombres de host y rutas de usuario
       filtran más que el propio contenido enfocado

@@ -51,8 +51,8 @@
   --rule: 1px;
   --route: 3px;
   --radius: 0.5rem;
-  --ease-draw: cubic-bezier(0.45, 0.05, 0.25, 1);
-  --ease-scroll: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-draw: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @media (prefers-color-scheme: dark) {

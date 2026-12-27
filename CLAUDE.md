@@ -74,8 +74,10 @@ accionable. Si algo aquí contradice el documento, gana el documento.
 - **`:visited` solo en índices**, con cambio de luminosidad además de tono
   (D-16). Implementado en `.entry-link`.
 - **Indicador de sección activa en neutro**, no en color de acento.
-- **Animaciones solo con CSS**, ligadas al scroll y dentro de
-  `prefers-reduced-motion: no-preference`. Sin soporte, todo queda visible.
+- **Animaciones solo con CSS**, dentro de `prefers-reduced-motion:
+  no-preference`. El scroll solo da la salida a los textos (`--seen`) y el tiempo
+  marca el recorrido con `--ease-glide`; siguen al scroll las líneas de ruta, las
+  portadas y la cabecera de inicio. Sin soporte, todo queda visible.
 - **Mobile-first a 380px.** Bloques de código y tablas hacen scroll dentro de
   su contenedor, nunca desbordan el layout.
 - **Cero recursos de terceros** (D-10). Las fuentes son locales en

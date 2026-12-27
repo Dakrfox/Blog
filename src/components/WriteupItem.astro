@@ -27,16 +27,17 @@ const { area, cover, perspective, platform, attackTechniques } = entry.data;
     /* Se recorta al generar la imagen, no con CSS: la franja superior de las
        capturas suele mostrar host e IP y no debe viajar en la miniatura (§9). */
     cover && (
-      <Image
-        class="writeup-cover"
-        src={cover}
-        alt=""
-        width={1200}
-        height={480}
-        fit="cover"
-        position="bottom"
-        loading={lead ? 'eager' : 'lazy'}
-      />
+      <div class="writeup-cover">
+        <Image
+          src={cover}
+          alt=""
+          width={1200}
+          height={480}
+          fit="cover"
+          position="bottom"
+          loading={lead ? 'eager' : 'lazy'}
+        />
+      </div>
     )
   }
   <div class="rise">
@@ -74,12 +75,19 @@ const { area, cover, perspective, platform, attackTechniques } = entry.data;
     align-items: start;
   }
 
+  /* clip y no hidden: hidden crearía otro contenedor de scroll y la imagen
+     dejaría de seguir a la página. */
   .writeup-cover {
-    width: 100%;
     aspect-ratio: 5 / 2;
-    object-fit: cover;
+    overflow: clip;
     border: var(--rule) solid var(--border);
     border-radius: var(--radius);
+  }
+
+  .writeup-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .writeup-title {

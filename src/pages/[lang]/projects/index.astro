@@ -21,6 +21,7 @@ const projects = await getProjects(lang);
   description={t('projects.description')}
   current="projects"
   altPath={localePath(otherLocale(lang), 'projects')}
+  noindex={projects.length === 0}
 >
   <header slot="masthead" class="pt-10 pb-14 sm:pt-16 sm:pb-20">
     <h1 class="page-title">{t('projects.title')}</h1>

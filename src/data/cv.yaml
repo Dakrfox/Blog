@@ -1,23 +1,78 @@
 perfil:
   en: >-
     I'm a systems engineer who likes finding out why things break and building
-    something so they don't break the same way twice. I trace authentication and
-    DNS problems through logs until the evidence explains them, I've built web
-    applications with Python and JavaScript, and I use language models to speed
-    up analysis and development. I explain what I find clearly, in English and
-    Spanish. Security runs through all of it: I'm CompTIA Security+ certified, I
-    keep a Wazuh and Sysmon lab that I write about here, and I'm learning to
-    secure applications built on AI.
+    something so they don't break the same way twice. I'm CompTIA Security+
+    certified and looking for my first blue team role, I come from JavaScript
+    development and I'm now moving on to Rust, and in AI engineering I care
+    about quality, real returns and costs that don't get out of hand. I keep a
+    Wazuh and Sysmon lab that I write about here, and I work in English and
+    Spanish.
   es: >-
     Soy ingeniero de sistemas y me gusta entender por qué fallan las cosas y
-    construir algo para que no vuelvan a fallar igual. Sigo problemas de
-    autenticación y DNS a través de los logs hasta que la evidencia los explica,
-    he desarrollado aplicaciones web con Python y JavaScript, y uso modelos de
-    lenguaje para agilizar el análisis y el desarrollo. Explico con claridad lo
-    que encuentro, en inglés y español. La seguridad está presente en todo ello:
-    tengo la certificación CompTIA Security+, mantengo un laboratorio con Wazuh y
-    Sysmon sobre el que escribo aquí, y estoy aprendiendo a proteger aplicaciones
-    construidas con IA.
+    construir algo para que no vuelvan a fallar igual. Tengo la certificación
+    CompTIA Security+ y busco mi primer rol en blue team, vengo del desarrollo
+    en JavaScript y ahora voy por Rust, y en AI engineering me importan la
+    calidad, la ganancia real y que los costos no se salgan de control. Mantengo
+    un laboratorio con Wazuh y Sysmon sobre el que escribo aquí, y trabajo en
+    inglés y español.
+
+ruta:
+  - titulo:
+      en: OAS scholarship
+      es: Beca de la OEA
+    detalle:
+      en: My path in cybersecurity started with a scholarship from the Organization of American States.
+      es: Mi camino en ciberseguridad empezó con una beca de la Organización de los Estados Americanos.
+  - titulo:
+      en: Expos and personal projects
+      es: Exposiciones y proyectos personales
+    detalle:
+      en: I kept learning by attending expos and building projects of my own.
+      es: Seguí aprendiendo en exposiciones y construyendo proyectos propios.
+  - titulo:
+      en: Hack The Box
+      es: Hack The Box
+    detalle:
+      en: Hands-on practice to understand how an attack works from the inside.
+      es: Práctica para entender cómo funciona un ataque por dentro.
+  - titulo:
+      en: CompTIA Security+ and blue team
+      es: CompTIA Security+ y blue team
+    detalle:
+      en: >-
+        Now it's serious: I'm looking for a job in defense, and I build labs that
+        put the Security+ material into practice.
+      es: >-
+        Ahora va en serio: busco trabajo en defensa y monto laboratorios que
+        llevan a la práctica lo estudiado para Security+.
+
+enfoque:
+  - area: development
+    titulo:
+      en: Development
+      es: Desarrollo
+    texto:
+      en: >-
+        I've worked mostly in JavaScript, and I've taken the time to understand
+        the MERN stack properly through courses. My next goal is to master Rust.
+      es: >-
+        He trabajado sobre todo en JavaScript y me he tomado el tiempo de
+        entender bien el stack MERN en cursos. Mi siguiente meta es dominar Rust.
+  - area: ai
+    titulo:
+      en: AI engineering
+      es: AI engineering
+    texto:
+      en: >-
+        I want to raise the quality of AI projects and show the real value of
+        running AI inside a company, with guardrails against the classic
+        cautionary tale: two agents that spend a week saying goodbye to each
+        other and leave a 5,000-dollar bill.
+      es: >-
+        Quiero subir la calidad de los proyectos de IA y demostrar la ganancia
+        real de tener IA desplegada en la empresa, con controles para evitar el
+        ejemplo clásico: dos agentes que pasan una semana despidiéndose entre sí
+        y dejan una factura de 5.000 dólares.
 
 ubicacion:
   en: 'Colombia'
@@ -181,6 +236,16 @@ roadmap:
   - hito:
       en: LLM application security (OWASP Top 10 for LLM Applications)
       es: Seguridad de aplicaciones LLM (OWASP Top 10 for LLM Applications)
+    estado: pendiente
+    objetivo: null
+  - hito:
+      en: Master Rust
+      es: Dominar Rust
+    estado: pendiente
+    objetivo: null
+  - hito:
+      en: Cost controls and ROI measurement for AI in production
+      es: Control de costos y medición de retorno de la IA en producción
     estado: pendiente
     objetivo: null
   - hito:

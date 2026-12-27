@@ -51,8 +51,10 @@
 
   "about.title": "About me",
   "about.more": "More about my background",
-  "about.description": "Education, certifications, experience, and specialization roadmap.",
+  "about.description": "My path into cybersecurity, my focus on development and AI, and my experience, certifications and roadmap.",
   "about.profile": "Profile",
+  "about.journey": "My cybersecurity path",
+  "about.focus": "Development and AI",
   "about.education": "Education",
   "about.certifications": "Certifications",
   "about.experience": "Experience",
@@ -97,7 +99,7 @@
   "entry.draft": "Draft",
   "entry.backToIndex": "Back to index",
 
-  "footer.rights": "Original content. Sample data is synthetic.",
+  "footer.rights": "Original content. Sample data is synthetic unless the article says otherwise.",
   "footer.contact": "Contact",
 
   "404.title": "Page not found",

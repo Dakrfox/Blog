@@ -1,50 +1,79 @@
 perfil:
   en: >-
-    I'm a systems engineer who likes finding out why things break and building
-    something so they don't break the same way twice. I'm CompTIA Security+
-    certified and looking for my first blue team role, I come from JavaScript
-    development and I'm now moving on to Rust, and in AI engineering I care
-    about quality, real returns and costs that don't get out of hand. I keep a
-    Wazuh and Sysmon lab that I write about here, and I work in English and
-    Spanish.
+    Systems engineer focused on cybersecurity and CompTIA Security+ certified.
+    I bring a full stack development background and an AI engineering practice
+    built on quality, cost control and measurable results. I'm looking for my
+    first blue team role, and I document my Wazuh and Sysmon lab here. I work in
+    English and Spanish.
   es: >-
-    Soy ingeniero de sistemas y me gusta entender por qué fallan las cosas y
-    construir algo para que no vuelvan a fallar igual. Tengo la certificación
-    CompTIA Security+ y busco mi primer rol en blue team, vengo del desarrollo
-    en JavaScript y ahora voy por Rust, y en AI engineering me importan la
-    calidad, la ganancia real y que los costos no se salgan de control. Mantengo
-    un laboratorio con Wazuh y Sysmon sobre el que escribo aquí, y trabajo en
-    inglés y español.
+    Ingeniero de sistemas con enfoque en ciberseguridad y certificación CompTIA
+    Security+. Aporto una base en desarrollo full stack y una práctica de AI
+    engineering centrada en la calidad, el control de costos y los resultados
+    medibles. Busco mi primer rol en blue team y documento aquí mi laboratorio
+    con Wazuh y Sysmon. Trabajo en inglés y español.
 
 ruta:
+  - titulo:
+      en: Systems engineering with a cybersecurity focus
+      es: Ingeniería de Sistemas con enfoque en ciberseguridad
+    detalle:
+      en: I focused my degree at Universidad de la Costa on cybersecurity.
+      es: Orienté mi carrera en la Universidad de la Costa hacia la ciberseguridad.
   - titulo:
       en: OAS scholarship
       es: Beca de la OEA
     detalle:
-      en: My path in cybersecurity started with a scholarship from the Organization of American States.
-      es: Mi camino en ciberseguridad empezó con una beca de la Organización de los Estados Americanos.
+      en: >-
+        I won a scholarship from the Organization of American States, which
+        launched my path in cybersecurity.
+      es: >-
+        Gané una beca de la Organización de los Estados Americanos, con la que
+        empecé mi trayectoria en ciberseguridad.
   - titulo:
-      en: Expos and personal projects
-      es: Exposiciones y proyectos personales
+      en: Specialized training
+      es: Formación especializada
     detalle:
-      en: I kept learning by attending expos and building projects of my own.
-      es: Seguí aprendiendo en exposiciones y construyendo proyectos propios.
+      en: >-
+        I completed two Platzi learning paths, one in cybersecurity fundamentals
+        and one in ethical hacking and pentesting, alongside industry expos and
+        projects of my own.
+      es: >-
+        Completé dos rutas de Platzi, una en fundamentos de ciberseguridad y otra
+        en hacking ético y pentesting, junto con exposiciones y proyectos propios.
+    enlaces:
+      - texto:
+          en: Cybersecurity diploma (2025)
+          es: Diploma de ciberseguridad (2025)
+        url: https://platzi.com/p/Dakrfox_/ruta/30194-ruta/diploma/detalle/
+      - texto:
+          en: Ethical hacking diploma (2026)
+          es: Diploma de hacking ético (2026)
+        url: https://platzi.com/p/Dakrfox_/ruta/31163-ruta/diploma/detalle/
   - titulo:
-      en: Hack The Box
-      es: Hack The Box
+      en: Hands-on practice in Hack The Box
+      es: Práctica en Hack The Box
     detalle:
-      en: Hands-on practice to understand how an attack works from the inside.
-      es: Práctica para entender cómo funciona un ataque por dentro.
+      en: >-
+        I practice offensive techniques to understand how an attack works and
+        how to detect it.
+      es: >-
+        Practico técnicas ofensivas para entender cómo funciona un ataque y cómo
+        detectarlo.
+    enlaces:
+      - texto:
+          en: Hack The Box profile
+          es: Perfil en Hack The Box
+        url: https://profile.hackthebox.com/profile/019c3ba0-20ad-7153-b0b0-99b133a119ff
   - titulo:
       en: CompTIA Security+ and blue team
       es: CompTIA Security+ y blue team
     detalle:
       en: >-
-        Now it's serious: I'm looking for a job in defense, and I build labs that
-        put the Security+ material into practice.
+        I earned the certification in 2026 and apply it in detection labs as I
+        prepare for a defensive security role.
       es: >-
-        Ahora va en serio: busco trabajo en defensa y monto laboratorios que
-        llevan a la práctica lo estudiado para Security+.
+        Obtuve la certificación en 2026 y la aplico en laboratorios de detección
+        mientras me preparo para un rol en seguridad defensiva.
 
 enfoque:
   - area: development
@@ -53,26 +82,35 @@ enfoque:
       es: Desarrollo
     texto:
       en: >-
-        I've worked mostly in JavaScript, and I've taken the time to understand
-        the MERN stack properly through courses. My next goal is to master Rust.
+        MERN (MongoDB, Express, React and Node.js) is my main stack, and I worked
+        with C# and .NET during my internship. Today I use AI-assisted
+        development in my projects and I'm working toward mastering Rust.
       es: >-
-        He trabajado sobre todo en JavaScript y me he tomado el tiempo de
-        entender bien el stack MERN en cursos. Mi siguiente meta es dominar Rust.
+        Mi stack principal es MERN (MongoDB, Express, React y Node.js), y en mis
+        prácticas trabajé con C# y .NET. Hoy uso desarrollo asistido por IA en
+        mis proyectos y avanzo hacia el dominio de Rust.
+    enlaces:
+      - texto:
+          en: Full stack JavaScript diploma (2023)
+          es: Diploma full stack con JavaScript (2023)
+        url: https://platzi.com/p/Dakrfox_/ruta/100-ruta/diploma/detalle/
   - area: ai
     titulo:
       en: AI engineering
       es: AI engineering
     texto:
       en: >-
-        I want to raise the quality of AI projects and show the real value of
-        running AI inside a company, with guardrails against the classic
-        cautionary tale: two agents that spend a week saying goodbye to each
-        other and leave a 5,000-dollar bill.
+        Hire the engineer and AI engineering comes with it. I start from a
+        business problem and build AI workflows with a clear goal, spending
+        limits, security controls and human review, then measure whether the
+        return justifies the cost. This site applies that review: AI agents propose
+        and review changes, and nothing is published without my approval.
       es: >-
-        Quiero subir la calidad de los proyectos de IA y demostrar la ganancia
-        real de tener IA desplegada en la empresa, con controles para evitar el
-        ejemplo clásico: dos agentes que pasan una semana despidiéndose entre sí
-        y dejan una factura de 5.000 dólares.
+        Al contratar al ingeniero, el AI engineering viene incluido. Parto de un
+        problema del negocio y construyo flujos de IA con un objetivo claro,
+        límites de gasto, controles de seguridad y revisión humana; después mido
+        si el retorno justifica el costo. Este sitio aplica esa revisión: agentes de IA
+        proponen y revisan los cambios, y nada se publica sin mi aprobación.
 
 ubicacion:
   en: 'Colombia'
@@ -164,11 +202,11 @@ experiencia:
     fin: 2023
     logros:
       - en: >-
-          Developed web applications in Python and JavaScript, gaining
+          Developed web applications in C# with .NET, Python and JavaScript, gaining
           exposure to secure coding practices, authentication flows, and
           database troubleshooting.
         es: >-
-          Desarrollé aplicaciones web en Python y JavaScript, con exposición
+          Desarrollé aplicaciones web en C# con .NET, Python y JavaScript, con exposición
           a prácticas de codificación segura, flujos de autenticación y
           resolución de problemas de bases de datos.
 
@@ -204,10 +242,10 @@ skills:
   - categoria:
       en: Development
       es: Desarrollo
-    items: [Python, JavaScript, Astro, 'Tailwind CSS', 'Git/GitHub']
+    items: [JavaScript, Python, 'C#', .NET, Astro, 'Tailwind CSS', 'Git/GitHub']
   - categoria:
-      en: Web stack studied in coursework
-      es: Stack web estudiado en cursos
+      en: Web stack
+      es: Stack web
     items: [React, Next.js, Node.js, Express, PostgreSQL, MongoDB]
   - categoria:
       en: Data and business tools
@@ -241,7 +279,7 @@ roadmap:
   - hito:
       en: Master Rust
       es: Dominar Rust
-    estado: pendiente
+    estado: en-curso
     objetivo: null
   - hito:
       en: Cost controls and ROI measurement for AI in production

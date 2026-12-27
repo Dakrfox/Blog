@@ -48,6 +48,15 @@ const present = t('about.present');
             <li>
               <h3 class="text-[1.0625rem]">{pick(paso.titulo, lang)}</h3>
               <p class="prose mt-2 text-[1rem]">{pick(paso.detalle, lang)}</p>
+              {paso.enlaces.length > 0 && (
+                <p class="meta mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                  {paso.enlaces.map((enlace) => (
+                    <a href={enlace.url} rel="noopener">
+                      {pick(enlace.texto, lang)}
+                    </a>
+                  ))}
+                </p>
+              )}
             </li>
           ))}
         </ol>
@@ -64,6 +73,15 @@ const present = t('about.present');
             <div data-area={item.area}>
               <h3 class="text-[1.0625rem] text-area">{pick(item.titulo, lang)}</h3>
               <p class="prose mt-2 text-[1rem]">{pick(item.texto, lang)}</p>
+              {item.enlaces.length > 0 && (
+                <p class="meta mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                  {item.enlaces.map((enlace) => (
+                    <a href={enlace.url} rel="noopener">
+                      {pick(enlace.texto, lang)}
+                    </a>
+                  ))}
+                </p>
+              )}
             </div>
           ))}
         </div>

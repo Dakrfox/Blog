@@ -11,11 +11,13 @@ const cvDate = z.union([z.number(), z.string(), z.date()]).transform((value) => 
   return String(value);
 });
 
+const enlaces = z.array(z.object({ texto: l10n, url: z.url() })).default([]);
+
 const cvSchema = z.object({
   perfil: l10n,
-  ruta: z.array(z.object({ titulo: l10n, detalle: l10n })).default([]),
+  ruta: z.array(z.object({ titulo: l10n, detalle: l10n, enlaces })).default([]),
   enfoque: z
-    .array(z.object({ area: z.enum(['development', 'ai']), titulo: l10n, texto: l10n }))
+    .array(z.object({ area: z.enum(['development', 'ai']), titulo: l10n, texto: l10n, enlaces }))
     .default([]),
   ubicacion: l10n,
   educacion: z

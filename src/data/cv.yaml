@@ -244,8 +244,8 @@ skills:
       es: Desarrollo
     items: [JavaScript, Python, 'C#', .NET, Astro, 'Tailwind CSS', 'Git/GitHub']
   - categoria:
-      en: Web stack studied in coursework
-      es: Stack web estudiado en cursos
+      en: Web stack
+      es: Stack web
     items: [React, Next.js, Node.js, Express, PostgreSQL, MongoDB]
   - categoria:
       en: Data and business tools

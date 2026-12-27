@@ -99,7 +99,7 @@
   "entry.draft": "Draft",
   "entry.backToIndex": "Back to index",
 
-  "footer.rights": "Original content. Sample data is synthetic.",
+  "footer.rights": "Original content. Sample data is synthetic unless the article says otherwise.",
   "footer.contact": "Contact",
 
   "404.title": "Page not found",

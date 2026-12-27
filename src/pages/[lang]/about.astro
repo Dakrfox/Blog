@@ -165,7 +165,7 @@ const present = t('about.present');
               <dt class="font-sans text-[0.9375rem] text-heading">
                 {pick(group.categoria, lang)}
               </dt>
-              <dd class="meta mt-1">{group.items.join(' · ')}</dd>
+              <dd class="meta mt-1">{group.items.map((item) => pick(item, lang)).join(' · ')}</dd>
             </div>
           ))}
         </dl>

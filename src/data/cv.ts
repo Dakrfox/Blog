@@ -57,7 +57,7 @@ const cvSchema = z.object({
     .array(
       z.object({
         categoria: l10n,
-        items: z.array(z.string()).min(1),
+        items: z.array(z.union([z.string(), l10n])).min(1),
       }),
     )
     .default([]),
@@ -86,8 +86,8 @@ if (!parsed.success) {
 
 export const cv: CV = parsed.data;
 
-export function pick(value: L10n, lang: Locale): string {
-  return value[lang];
+export function pick(value: L10n | string, lang: Locale): string {
+  return typeof value === 'string' ? value : value[lang];
 }
 
 export function formatRange(inicio: string, fin: string | null, presentLabel: string): string {

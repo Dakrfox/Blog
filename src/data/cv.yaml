@@ -121,7 +121,7 @@ certificaciones:
     emisor: CompTIA
     fecha: 2026-09
     estado: obtenida
-    url: null
+    url: https://cp.certmetrics.com/comptia/en/public/verify/credential/1d35d4733f314f82ba6d7a4b0e85bb01
 
 experiencia:
   - rol:
@@ -258,7 +258,11 @@ skills:
   - categoria:
       en: Languages
       es: Idiomas
-    items: ['Spanish (native)', 'English (B2+)']
+    items:
+      - en: Spanish (native)
+        es: Español (nativo)
+      - en: English (B2+)
+        es: Inglés (B2+)
 
 roadmap:
   - hito:

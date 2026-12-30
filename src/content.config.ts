@@ -54,6 +54,16 @@ const writeups = defineCollection({
     attackTechniques: z.array(attackTechnique),
     attackNote: z.string().trim().min(1).optional(),
     status: z.enum(['draft', 'published']).default('draft'),
+    /** Partes añadidas después al mismo artículo. `anchor` es el id de su h2. */
+    followUps: z.array(z.object({
+      part: z.number().int().min(2),
+      title: z.string(),
+      date: z.coerce.date(),
+      areas: z.array(z.enum(AREA)).min(1),
+      summary: z.string().max(280),
+      cover: image().optional(),
+      anchor: z.string(),
+    })).default([]),
   }).refine((data) => data.attackTechniques.length > 0 || data.attackNote, {
     path: ['attackTechniques'],
     message: 'Falta la técnica ATT&CK. Si ninguna aplica, explica el motivo en attackNote (§3.6).',

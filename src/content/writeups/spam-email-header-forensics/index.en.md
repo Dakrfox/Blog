@@ -6,7 +6,7 @@ cover: ./case.png
 perspective: defensive
 platform: Personal mailbox
 difficulty: easy
-tools: [Gmail, PowerShell, MXToolbox, AbuseIPDB, VirusTotal, RDAP, Excel]
+tools: [Gmail, PowerShell, MXToolbox, AbuseIPDB, VirusTotal, RDAP, Excel, Rust, EML Header Forensics]
 attackTechniques: []
 attackNote: None. The evidence points to commercial spam, not to an attack.
 summary: >-
@@ -14,6 +14,17 @@ summary: >-
   It passed SPF, DKIM and DMARC, and it was still spam. This is the workbook I
   used and where each piece of evidence came from.
 status: published
+followUps:
+  - part: 2
+    title: "From Workbook to Tool: Building EML Header Forensics in Rust"
+    date: 2026-12-29
+    areas: [development, security]
+    cover: ./tool-findings.png
+    anchor: part-2-from-workbook-to-tool
+    summary: >-
+      I turned the manual workbook into a desktop app that reads an .eml file and
+      fills in the evidence. Then I ran it on the same email to see what it got
+      right, what it found that I had missed, and what it still can't do.
 ---
 
 ## Objective
@@ -266,3 +277,96 @@ Against this email, all three signals return `True`. Against a small clean messa
 The headers told me which servers handled the message. They did not tell me whether to trust it. That answer came from comparing the parts: who sends, who receives the reply, what a link shows and where it really goes.
 
 For a related exercise, triaging phishing alerts, see [my first SOC simulator](/en/writeups/soc-simulator-phishing-triage/).
+
+## Part 2: From workbook to tool
+
+*Added on December 29, 2026.*
+
+Filling in the workbook taught me the method. It also showed me how much of it was copying: reading headers, converting times to UTC, defanging domains, pasting values into cells. A program can do that part, so I built one.
+
+[EML Header Forensics](https://github.com/Dakrfox/EML-Header-Forensics) is a small desktop app written in Rust. It opens an `.eml` file, fills in the same kind of workbook and exports it to CSV or JSON. The rule behind it is simple: **the tool gathers the evidence, and the analyst decides the verdict.**
+
+### What I automated, and what I left out
+
+The app has ten sheets. They are the nine from Part 1 plus an audit log. The color of each cell shows where its value came from:
+
+| Color | Meaning | Example |
+|---|---|---|
+| Blue | Extracted from the email | SHA-256, hops, SPF result |
+| Yellow | Suggested, I have to confirm it | "Same domain as From?" |
+| Purple | Needs an online lookup, filled in by hand | Blocklists, domain age |
+| Green | My decision | Final verdict |
+
+I wanted that separation on screen because a filled cell looks like a fact. A suggestion should not look the same as something read from the file.
+
+### Security decisions in the code
+
+An email under investigation is untrusted input, so these were requirements from the start:
+
+- **No network.** The app never queries DNS or opens a link. Analyzing a message can't alert its sender.
+- **Nothing extra on disk.** The email is processed in memory. The app only writes the export I ask for.
+- **Defanged by default.** Domains, IPs, addresses and links are neutralized on screen and in exports.
+- **Recipient masked, link parameters removed.** Both can identify the person who received the message.
+- **Safe CSV.** A subject such as `=HYPERLINK(...)` could run as a formula in Excel, so those cells are escaped.
+- **Skeptical about authentication.** A sender can add a fake `Authentication-Results` header. The app tries to use only the one written by the receiving server.
+
+### The same email, analyzed again
+
+I ran version 0.1.0 on the file from Part 1. The SHA-256 matches the one in my workbook, so both analyses used the same evidence.
+
+<div class="sheet-view" role="region" aria-label="Findings sheet in EML Header Forensics" tabindex="0">
+
+![Findings sheet in the app with four suggested findings, each pointing to its evidence and marked as a hypothesis](./tool-findings.png)
+
+</div>
+
+| Check | By hand | With the tool |
+|---|---|---|
+| Hops and the 4:11:02 delay | Found | Found |
+| SPF, DKIM and DMARC results | Pass | Pass |
+| `Reply-To` on another domain | Found | Suggested |
+| Link text that hides its destination | Found | Suggested |
+| Tracking pixel | Found | Suggested |
+| IP address on five blocklists | Found | Not covered, needs a lookup |
+| Domains listed | 5 | 7 |
+| Verdict | Commercial spam | Left empty on purpose |
+
+It suggested four of my five findings. The fifth depends on blocklists, and the app doesn't go online.
+
+It also listed two domains that my workbook did not:
+
+- `alibaba[.]com`, which appears only as the visible text of the deceptive link. The app notes that it is not the destination.
+- `sendcloud[.]net`, the sending platform's own unsubscribe link in the body.
+
+Neither one changes the verdict. They do show how easy it is to skip a value when copying by hand.
+
+<div class="sheet-view" role="region" aria-label="Domains sheet in EML Header Forensics" tabindex="0">
+
+![Domains sheet in the app with seven domains, their role in the email and empty columns for the online lookups](./tool-domains.png)
+
+</div>
+
+### From script to application
+
+The PowerShell script in Part 1 had two weaknesses that I could fix here:
+
+- **Domain suffixes.** The script kept the last two labels, which is wrong for `co.uk`. The app uses the Public Suffix List, embedded so it works offline.
+- **Encoded messages.** The script searched the raw text. The app decodes Base64 and quoted-printable first, then looks for links and pixels.
+
+The false positives remain. A newsletter can still have a pixel, click tracking and a separate `Reply-To`. That is why every finding starts as a **hypothesis**, with the sheet and row where I can check it.
+
+The project has 49 automated tests, and all of them pass. They include malformed dates, forged authentication headers and HTML written to avoid detection.
+
+### What it can't do yet
+
+- It is a **test version**. I would not use it as the only source in a real case.
+- It shows the DKIM result recorded by the receiver. It does not validate the signature itself.
+- It can miss an authentication result or accept one written by a malicious sender, so that sheet needs a manual check.
+- Masking is not complete anonymization. In this email, the `Message-ID` and `Return-Path` still held identifiers unique to my copy. I left those sheets out of this page.
+- I have compared it with my manual work on one email only. That does not measure its accuracy.
+
+### What changed for me
+
+In Part 1 I learned to read the evidence. In Part 2 I had to write those steps as rules, and that exposed the ones I had been following by instinct. The tool saves me the copying. Deciding whether an email is spam, phishing or legitimate is still my job.
+
+The source code, the specification and the build instructions are [on GitHub](https://github.com/Dakrfox/EML-Header-Forensics).

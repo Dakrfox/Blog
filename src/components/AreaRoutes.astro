@@ -1,5 +1,5 @@
 ---
-import { AREAS, getProjects, getWriteupsOrFallback } from '../lib/content';
+import { AREAS, areasOf, getProjects, getWriteupsOrFallback } from '../lib/content';
 import { localePath, usePlural, useTranslations, type Locale } from '../i18n';
 
 interface Props {
@@ -13,7 +13,7 @@ const tn = usePlural(lang);
 const [writeups, projects] = await Promise.all([getWriteupsOrFallback(lang), getProjects(lang)]);
 
 const areas = AREAS.map((area) => {
-  const writeupCount = writeups.filter((entry) => entry.data.area === area).length;
+  const writeupCount = writeups.filter((entry) => areasOf(entry).includes(area)).length;
   const projectCount = projects.filter((entry) => entry.data.area === area).length;
   return {
     area,

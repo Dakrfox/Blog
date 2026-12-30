@@ -291,6 +291,15 @@
     border-top: var(--route) solid currentColor;
   }
 
+  .part-tag {
+    border: var(--rule) solid currentColor;
+    border-radius: 0.25rem;
+    padding: 0.1rem 0.5rem;
+    color: var(--fg-heading);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
   /* Vistas de hoja de cálculo: se desplazan dentro de su caja, como las tablas. */
   .sheet-view {
     overflow-x: auto;

@@ -1,5 +1,5 @@
 ---
-import type { Project, Writeup } from '../lib/content';
+import { areasOf, isoDay as day, latestFollowUp, type Project, type Writeup } from '../lib/content';
 import { useTranslations, type Locale } from '../i18n';
 
 interface Props {
@@ -9,12 +9,14 @@ interface Props {
 
 const { entry, lang } = Astro.props;
 const t = useTranslations(lang);
-const day = (date: Date) => date.toISOString().slice(0, 10);
+const followUps = entry.collection === 'writeups' ? entry.data.followUps : [];
+const updated = entry.collection === 'writeups' ? latestFollowUp(entry)?.date : undefined;
 
 const facts =
   entry.collection === 'writeups'
     ? [
-        [t('entry.date'), day(entry.data.date)],
+        [t(updated ? 'entry.created' : 'entry.date'), day(entry.data.date)],
+        ...(updated ? [[t('entry.updated'), day(updated)]] : []),
         [t('entry.platform'), entry.data.platform],
         [t('entry.difficulty'), t(`difficulty.${entry.data.difficulty}`)],
         [t('entry.perspective'), t(`perspective.${entry.data.perspective}`)],
@@ -29,7 +31,9 @@ const facts =
 <header class="pt-10 pb-12 sm:pt-16 sm:pb-16" data-area={entry.data.area}>
   <h1 class="page-title max-w-[20em]">{entry.data.title}</h1>
   <p class="mt-6 max-w-[var(--measure)] text-lg">{entry.data.summary}</p>
-  <p class="area-tag mt-8">{t(`area.${entry.data.area}`)}</p>
+  <p class="mt-8 flex flex-wrap gap-x-6 gap-y-1">
+    {areasOf(entry).map((area) => <span class="area-tag" data-area={area}>{t(`area.${area}`)}</span>)}
+  </p>
   <dl class="mt-4 flex flex-wrap gap-x-10 gap-y-4">
     {
       facts.map(([label, value]) => (
@@ -40,4 +44,13 @@ const facts =
       ))
     }
   </dl>
+  {
+    followUps.map((part) => (
+      <p class="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <span class="part-tag">{t('entry.part', { part: part.part })}</span>
+        <a href={`#${part.anchor}`}>{part.title}</a>
+        <span class="meta">{t('entry.addedOn', { date: day(part.date) })}</span>
+      </p>
+    ))
+  }
 </header>

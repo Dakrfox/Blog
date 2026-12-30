@@ -131,6 +131,10 @@ de detección con la query o regla concreta y sus condiciones de fallo.
   contenido, para que la URL no cambie si después se traduce.
 - **El área vive en el frontmatter:** `area: security | development | ai`
   (`security` si se omite). `cover` es la imagen opcional del índice.
+- **Una segunda parte no es otra carpeta:** se escribe como `h2` al final del
+  mismo artículo y se declara en `followUps` (parte, título, fecha, áreas,
+  resumen, portada y ancla). La portada la muestra como entrada propia y el
+  índice como etiqueta. Si el ancla no existe, el build falla.
 - **La fecha vive en el frontmatter**, nunca en el nombre de la carpeta.
 - **El etiquetado ATT&CK debe ser consistente desde el primer artículo**
   (§3.5). Retroetiquetar decenas de write-ups es prohibitivamente costoso. Sin

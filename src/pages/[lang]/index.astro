@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AreaRoutes from '../../components/AreaRoutes.astro';
 import WriteupItem from '../../components/WriteupItem.astro';
-import { getWriteupsOrFallback } from '../../lib/content';
+import { getWriteupsOrFallback, latestFollowUp } from '../../lib/content';
 import { cv, pick } from '../../data/cv';
 import { HOME_WRITEUP_COUNT } from '../../config';
 import {
@@ -59,7 +59,7 @@ const latest = writeups.slice(0, HOME_WRITEUP_COUNT);
 
         <div class="mt-8 flex flex-col gap-14">
           {latest.map((entry, index) => (
-            <WriteupItem entry={entry} lang={lang} lead={index === 0} />
+            <WriteupItem entry={entry} lang={lang} lead={index === 0} followUp={latestFollowUp(entry)} />
           ))}
         </div>
 

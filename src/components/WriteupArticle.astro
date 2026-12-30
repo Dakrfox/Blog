@@ -12,6 +12,13 @@ interface Props {
 const { entry, lang } = Astro.props;
 const t = useTranslations(lang);
 const { Content, headings } = await render(entry);
+
+// Las portadas enlazan a cada parte por su ancla: si el h2 cambia, el build avisa.
+for (const { anchor } of entry.data.followUps) {
+  if (!headings.some((heading) => heading.slug === anchor)) {
+    throw new Error(`[writeups] "${entry.id}": followUps apunta a "#${anchor}", que no existe.`);
+  }
+}
 ---
 
 <EntryBody lang={lang} headings={headings} area={entry.data.area}>

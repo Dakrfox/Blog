@@ -17,12 +17,31 @@ export function translationKeyOf(entry: { id: string; data: { translationKey?: s
   return entry.data.translationKey ?? splitId(entry.id).slug;
 }
 
+export type FollowUp = Writeup['data']['followUps'][number];
+
+export function latestFollowUp(entry: Writeup): FollowUp | undefined {
+  return entry.data.followUps.toSorted((a, b) => b.date.getTime() - a.date.getTime())[0];
+}
+
+/** Fecha de la última parte añadida o, si no hay, la de publicación. */
+export function updatedAt(entry: Writeup): Date {
+  return latestFollowUp(entry)?.date ?? entry.data.date;
+}
+
+/** Áreas del artículo y de todas sus partes, sin repetir. */
+export function areasOf(entry: Writeup | Project): Area[] {
+  const extra = entry.collection === 'writeups' ? entry.data.followUps.flatMap((part) => part.areas) : [];
+  return [...new Set([entry.data.area, ...extra])];
+}
+
+export const isoDay = (date: Date) => date.toISOString().slice(0, 10);
+
 const isPublished = (status: 'draft' | 'published') => import.meta.env.DEV || status === 'published';
 
 export async function getWriteups(lang?: Locale): Promise<Writeup[]> {
   const entries = await getCollection('writeups', (entry) => isPublished(entry.data.status));
   const filtered = lang ? entries.filter((entry) => splitId(entry.id).lang === lang) : entries;
-  return filtered.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+  return filtered.sort((a, b) => updatedAt(b).getTime() - updatedAt(a).getTime());
 }
 
 /** Entradas en `lang`; si no hay ninguna traducida, las que existan en otro idioma. */
